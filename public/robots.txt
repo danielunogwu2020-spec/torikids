@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+Disallow: /auth
+Disallow: /home
+Disallow: /library
+Disallow: /create
+Disallow: /family
+Disallow: /story/
+Disallow: /onboarding
