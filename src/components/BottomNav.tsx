@@ -1,12 +1,18 @@
 import { Link, useRouterState } from "@tanstack/react-router";
 import { Home, BookOpen, Sparkles, Users } from "lucide-react";
 
-const items = [
+interface NavItem {
+  to: "/home" | "/library" | "/create" | "/family";
+  label: string;
+  icon: typeof Home;
+  primary?: boolean;
+}
+const items: NavItem[] = [
   { to: "/home", label: "Home", icon: Home },
   { to: "/library", label: "Library", icon: BookOpen },
   { to: "/create", label: "Create", icon: Sparkles, primary: true },
   { to: "/family", label: "Family", icon: Users },
-] as const;
+];
 
 export function BottomNav() {
   const pathname = useRouterState({ select: (s) => s.location.pathname });

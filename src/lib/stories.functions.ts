@@ -191,7 +191,7 @@ export const generateStory = createServerFn({ method: "POST" })
         .update({
           title: story.title,
           moral: story.moral,
-          pages: story.pages,
+          pages: story.pages as unknown as Record<string, unknown>[],
           cover_url: cover,
           status: "ready",
         })
