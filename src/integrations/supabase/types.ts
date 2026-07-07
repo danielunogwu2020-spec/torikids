@@ -14,7 +14,131 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      children: {
+        Row: {
+          age: number
+          avatar_seed: string
+          created_at: string
+          id: string
+          interests: string[]
+          memory_note: string | null
+          name: string
+          parent_id: string
+        }
+        Insert: {
+          age: number
+          avatar_seed?: string
+          created_at?: string
+          id?: string
+          interests?: string[]
+          memory_note?: string | null
+          name: string
+          parent_id: string
+        }
+        Update: {
+          age?: number
+          avatar_seed?: string
+          created_at?: string
+          id?: string
+          interests?: string[]
+          memory_note?: string | null
+          name?: string
+          parent_id?: string
+        }
+        Relationships: []
+      }
+      profiles: {
+        Row: {
+          created_at: string
+          display_name: string | null
+          email: string | null
+          id: string
+        }
+        Insert: {
+          created_at?: string
+          display_name?: string | null
+          email?: string | null
+          id: string
+        }
+        Update: {
+          created_at?: string
+          display_name?: string | null
+          email?: string | null
+          id?: string
+        }
+        Relationships: []
+      }
+      stories: {
+        Row: {
+          audio_url: string | null
+          child_id: string
+          cover_url: string | null
+          created_at: string
+          error_message: string | null
+          hero: string
+          id: string
+          is_favorite: boolean
+          last_read_at: string | null
+          length_minutes: number
+          moral: string | null
+          narrator: string
+          pages: Json
+          parent_id: string
+          setting: string
+          status: Database["public"]["Enums"]["story_status"]
+          theme: string
+          title: string
+        }
+        Insert: {
+          audio_url?: string | null
+          child_id: string
+          cover_url?: string | null
+          created_at?: string
+          error_message?: string | null
+          hero: string
+          id?: string
+          is_favorite?: boolean
+          last_read_at?: string | null
+          length_minutes: number
+          moral?: string | null
+          narrator: string
+          pages?: Json
+          parent_id: string
+          setting: string
+          status?: Database["public"]["Enums"]["story_status"]
+          theme: string
+          title?: string
+        }
+        Update: {
+          audio_url?: string | null
+          child_id?: string
+          cover_url?: string | null
+          created_at?: string
+          error_message?: string | null
+          hero?: string
+          id?: string
+          is_favorite?: boolean
+          last_read_at?: string | null
+          length_minutes?: number
+          moral?: string | null
+          narrator?: string
+          pages?: Json
+          parent_id?: string
+          setting?: string
+          status?: Database["public"]["Enums"]["story_status"]
+          theme?: string
+          title?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "stories_child_id_fkey"
+            columns: ["child_id"]
+            isOneToOne: false
+            referencedRelation: "children"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
     }
     Views: {
       [_ in never]: never
@@ -23,7 +147,7 @@ export type Database = {
       [_ in never]: never
     }
     Enums: {
-      [_ in never]: never
+      story_status: "generating" | "ready" | "failed"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -150,6 +274,8 @@ export type CompositeTypes<
 
 export const Constants = {
   public: {
-    Enums: {},
+    Enums: {
+      story_status: ["generating", "ready", "failed"],
+    },
   },
 } as const
