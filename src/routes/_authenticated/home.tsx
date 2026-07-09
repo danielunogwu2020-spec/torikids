@@ -8,6 +8,7 @@ import { useActiveChild } from "@/hooks/useActiveChild";
 import { Logo } from "@/components/Logo";
 import { Fireflies } from "@/components/Fireflies";
 import { BottomNav } from "@/components/BottomNav";
+import { NoriGreeting } from "@/components/NoriGreeting";
 import landscape from "@/assets/home-landscape.jpg";
 import { Sparkles, BookOpen, ChevronRight, LogOut } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
@@ -218,6 +219,7 @@ function HomePage() {
         </div>
       </section>
 
+      <NoriGreeting childName={activeChild?.name} />
       <BottomNav />
     </div>
   );

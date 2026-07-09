@@ -70,6 +70,8 @@ export type Database = {
       }
       stories: {
         Row: {
+          activities: Json
+          ambient_kind: string | null
           audio_url: string | null
           child_id: string
           cover_url: string | null
@@ -90,6 +92,8 @@ export type Database = {
           title: string
         }
         Insert: {
+          activities?: Json
+          ambient_kind?: string | null
           audio_url?: string | null
           child_id: string
           cover_url?: string | null
@@ -110,6 +114,8 @@ export type Database = {
           title?: string
         }
         Update: {
+          activities?: Json
+          ambient_kind?: string | null
           audio_url?: string | null
           child_id?: string
           cover_url?: string | null
