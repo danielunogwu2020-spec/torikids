@@ -208,6 +208,8 @@ export const generateStory = createServerFn({ method: "POST" })
           title: story.title,
           moral: story.moral,
           pages: JSON.parse(JSON.stringify(story.pages)),
+          activities: JSON.parse(JSON.stringify(story.activities ?? [])),
+          ambient_kind: story.ambient_kind ?? null,
           cover_url: cover,
           status: "ready",
         })
