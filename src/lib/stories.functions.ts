@@ -15,11 +15,17 @@ interface StoryPage {
   text: string;
   scene: string;
 }
+interface StoryActivity {
+  title: string;
+  description: string;
+}
 interface StoryPayload {
   title: string;
   moral: string;
   pages: StoryPage[];
   cover_prompt: string;
+  activities: StoryActivity[];
+  ambient_kind: string;
 }
 
 const GATEWAY = "https://ai.gateway.lovable.dev/v1";
