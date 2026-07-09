@@ -216,3 +216,37 @@
 .float-slow {
   animation: float-slow 6s ease-in-out infinite;
 }
+
+/* Warm slider used in the story reader for volumes */
+.dream-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 999px;
+  background: linear-gradient(
+    90deg,
+    oklch(0.82 0.14 82) 0%,
+    oklch(0.75 0.16 65) 100%
+  );
+  background-color: oklch(0.28 0.05 275);
+  outline: none;
+  cursor: pointer;
+}
+.dream-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 16px;
+  width: 16px;
+  border-radius: 999px;
+  background: oklch(0.95 0.025 85);
+  border: 2px solid oklch(0.82 0.14 82);
+  box-shadow: 0 0 8px oklch(0.86 0.17 75 / 0.7);
+}
+.dream-slider::-moz-range-thumb {
+  height: 16px;
+  width: 16px;
+  border-radius: 999px;
+  background: oklch(0.95 0.025 85);
+  border: 2px solid oklch(0.82 0.14 82);
+  box-shadow: 0 0 8px oklch(0.86 0.17 75 / 0.7);
+}

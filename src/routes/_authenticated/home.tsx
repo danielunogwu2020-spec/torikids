@@ -219,6 +219,7 @@ function HomePage() {
         </div>
       </section>
 
+      <NoriGreeting childName={activeChild?.name} />
       <BottomNav />
     </div>
   );
