@@ -33,7 +33,10 @@ class Engine {
     const AC =
       window.AudioContext ||
       (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
-    const ctx = new AC({ sampleRate: 24000 });
+    // IMPORTANT: do NOT force sampleRate — Safari and some Chromium builds
+    // silently fail to instantiate at 24 kHz. Use the device rate; PCM
+    // buffers created at 24 kHz will be resampled by the AudioBufferSource.
+    const ctx = new AC();
     this.ctx = ctx;
     this.masterGain = ctx.createGain();
     this.masterGain.gain.value = 1;
@@ -51,6 +54,8 @@ class Engine {
     const ctx = this.ensure();
     if (ctx.state === "suspended") await ctx.resume().catch(() => {});
   }
+
+
 
   setNarratorVolume(v: number) {
     this.narratorVol = v;
