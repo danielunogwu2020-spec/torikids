@@ -61,6 +61,9 @@ class Engine {
     this.narratorVol = v;
     if (this.narratorGain) this.narratorGain.gain.value = v;
   }
+  getNarratorVolume() {
+    return this.narratorVol;
+  }
   setAmbientVolume(v: number) {
     this.ambientVol = v;
     if (this.ambientGain) {
@@ -274,10 +277,23 @@ export function speak(text: string, voice: string): SpeakController {
   const ctrl = new AbortController();
   const sources = new Set<AudioBufferSourceNode>();
   let stopped = false;
+  const fallbackUtterance =
+    typeof window !== "undefined" && "SpeechSynthesisUtterance" in window
+      ? new SpeechSynthesisUtterance(text)
+      : null;
+  if (fallbackUtterance) {
+    fallbackUtterance.lang = "en-US";
+    fallbackUtterance.rate = 0.86;
+    fallbackUtterance.pitch = voice === "onyx" ? 0.82 : voice === "shimmer" ? 1.08 : 0.96;
+    fallbackUtterance.volume = audioEngine.getNarratorVolume();
+  }
 
   const stopSources = () => {
     stopped = true;
     ctrl.abort();
+    if (typeof window !== "undefined" && "speechSynthesis" in window) {
+      window.speechSynthesis.cancel();
+    }
     for (const source of sources) {
       try {
         source.stop();
@@ -373,13 +389,42 @@ export function speak(text: string, voice: string): SpeakController {
       });
     };
 
-    const res = await fetch("/api/tts", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ text, voice, format: "sse" }),
-      signal: ctrl.signal,
-    });
-    if (!res.ok || !res.body) throw new Error(await res.text().catch(() => "TTS failed"));
+    const playBrowserSpeechFallback = async () => {
+      if (!fallbackUtterance || !("speechSynthesis" in window)) {
+        throw new Error("Narration is unavailable on this device right now.");
+      }
+      await new Promise<void>((resolve, reject) => {
+        fallbackUtterance.onend = () => resolve();
+        fallbackUtterance.onerror = () => reject(new Error("Narration could not start."));
+        ctrl.signal.addEventListener(
+          "abort",
+          () => {
+            window.speechSynthesis.cancel();
+            reject(new Error("abort"));
+          },
+          { once: true },
+        );
+        window.speechSynthesis.cancel();
+        window.speechSynthesis.speak(fallbackUtterance);
+      });
+    };
+
+    let res: Response;
+    try {
+      res = await fetch("/api/tts", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ text, voice, format: "sse" }),
+        signal: ctrl.signal,
+      });
+    } catch {
+      await playBrowserSpeechFallback();
+      return;
+    }
+    if (!res.ok || !res.body) {
+      await playBrowserSpeechFallback();
+      return;
+    }
 
     const handleEventBlock = (evt: string) => {
       for (const line of evt.split("\n")) {
@@ -415,7 +460,11 @@ export function speak(text: string, voice: string): SpeakController {
     }
     if (buf.trim()) handleEventBlock(buf);
     if (chunksPlayed === 0) {
-      await playMp3Fallback();
+      try {
+        await playMp3Fallback();
+      } catch {
+        await playBrowserSpeechFallback();
+      }
     } else {
       await waitForScheduledAudio();
     }
