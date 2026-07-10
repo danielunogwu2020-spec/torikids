@@ -1,4 +1,4 @@
-// DreamNest audio engine — narrator TTS + procedural ambient soundscape.
+// ToriKids audio engine — narrator TTS + procedural ambient soundscape.
 // Everything routes through a single shared AudioContext with separate
 // narrator and ambient gain nodes so volumes can be adjusted live and
 // the sleep timer can fade them out together.
@@ -272,14 +272,32 @@ export interface SpeakController {
 
 export function speak(text: string, voice: string): SpeakController {
   const ctrl = new AbortController();
+  const sources = new Set<AudioBufferSourceNode>();
+  let stopped = false;
+
+  const stopSources = () => {
+    stopped = true;
+    ctrl.abort();
+    for (const source of sources) {
+      try {
+        source.stop();
+      } catch {
+        /* noop */
+      }
+    }
+    sources.clear();
+  };
+
   const promise = (async () => {
     await audioEngine.unlock();
     const ctx = audioEngine.getContext();
     const narratorGain = audioEngine.getNarratorGain();
     let playhead = 0;
     let pending = new Uint8Array(0);
+    let chunksPlayed = 0;
 
     const playChunk = (incoming: Uint8Array) => {
+      if (stopped) return;
       const bytes = new Uint8Array(pending.length + incoming.length);
       bytes.set(pending);
       bytes.set(incoming, pending.length);
@@ -296,45 +314,111 @@ export function speak(text: string, voice: string): SpeakController {
       if (playhead === 0) playhead = ctx.currentTime + 0.08;
       else playhead = Math.max(playhead, ctx.currentTime);
       source.start(playhead);
+      sources.add(source);
+      source.onended = () => sources.delete(source);
       playhead += buffer.duration;
+      chunksPlayed += 1;
+    };
+
+    const waitForScheduledAudio = async () => {
+      const remainingMs = Math.max(0, (playhead - ctx.currentTime) * 1000 + 150);
+      if (!remainingMs) return;
+      await new Promise<void>((resolve, reject) => {
+        const t = window.setTimeout(resolve, remainingMs);
+        ctrl.signal.addEventListener(
+          "abort",
+          () => {
+            window.clearTimeout(t);
+            reject(new Error("abort"));
+          },
+          { once: true },
+        );
+      });
+    };
+
+    const playMp3Fallback = async () => {
+      const res = await fetch("/api/tts", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ text, voice, format: "mp3" }),
+        signal: ctrl.signal,
+      });
+      if (!res.ok) throw new Error(await res.text().catch(() => "TTS failed"));
+      const audio = await ctx.decodeAudioData(await res.arrayBuffer());
+      if (stopped) return;
+      const source = ctx.createBufferSource();
+      source.buffer = audio;
+      source.connect(narratorGain);
+      sources.add(source);
+      source.onended = () => sources.delete(source);
+      source.start(ctx.currentTime + 0.05);
+      await new Promise<void>((resolve, reject) => {
+        source.onended = () => {
+          sources.delete(source);
+          resolve();
+        };
+        ctrl.signal.addEventListener(
+          "abort",
+          () => {
+            try {
+              source.stop();
+            } catch {
+              /* noop */
+            }
+            sources.delete(source);
+            reject(new Error("abort"));
+          },
+          { once: true },
+        );
+      });
     };
 
     const res = await fetch("/api/tts", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ text, voice }),
+      body: JSON.stringify({ text, voice, format: "sse" }),
       signal: ctrl.signal,
     });
     if (!res.ok || !res.body) throw new Error(await res.text().catch(() => "TTS failed"));
+
+    const handleEventBlock = (evt: string) => {
+      for (const line of evt.split("\n")) {
+        if (!line.startsWith("data:")) continue;
+        const data = line.slice(5).trim();
+        if (!data) continue;
+        try {
+          const payload = JSON.parse(data) as { type: string; audio?: string };
+          if (payload.type === "speech.audio.delta" && payload.audio) {
+            const bin = atob(payload.audio);
+            const arr = new Uint8Array(bin.length);
+            for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+            playChunk(arr);
+          }
+        } catch {
+          /* ignore malformed event chunks */
+        }
+      }
+    };
 
     const reader = res.body.pipeThrough(new TextDecoderStream()).getReader();
     let buf = "";
     while (true) {
       const { value, done } = await reader.read();
       if (done) break;
-      buf += value;
+      buf = (buf + value).replace(/\r\n/g, "\n").replace(/\r/g, "\n");
       let idx: number;
       while ((idx = buf.indexOf("\n\n")) !== -1) {
         const evt = buf.slice(0, idx);
         buf = buf.slice(idx + 2);
-        for (const line of evt.split("\n")) {
-          if (!line.startsWith("data:")) continue;
-          const data = line.slice(5).trim();
-          if (!data) continue;
-          try {
-            const payload = JSON.parse(data) as { type: string; audio?: string };
-            if (payload.type === "speech.audio.delta" && payload.audio) {
-              const bin = atob(payload.audio);
-              const arr = new Uint8Array(bin.length);
-              for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
-              playChunk(arr);
-            }
-          } catch {
-            /* ignore */
-          }
-        }
+        handleEventBlock(evt);
       }
     }
+    if (buf.trim()) handleEventBlock(buf);
+    if (chunksPlayed === 0) {
+      await playMp3Fallback();
+    } else {
+      await waitForScheduledAudio();
+    }
   })();
-  return { promise, stop: () => ctrl.abort() };
+  return { promise, stop: stopSources };
 }
