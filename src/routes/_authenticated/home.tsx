@@ -18,12 +18,12 @@ export const Route = createFileRoute("/_authenticated/home")({
 });
 
 const collections = [
-  { slug: "moonlight", title: "Moonlight Stories", accent: "from-indigo-500/40 to-purple-500/20" },
-  { slug: "african-heritage", title: "African Heritage", accent: "from-amber-500/40 to-orange-600/20" },
-  { slug: "bible-stories", title: "Bible Stories", accent: "from-yellow-500/30 to-amber-600/20" },
-  { slug: "space", title: "Space Adventures", accent: "from-violet-500/40 to-fuchsia-500/20" },
-  { slug: "ocean", title: "Ocean World", accent: "from-cyan-500/40 to-teal-500/20" },
-  { slug: "animals", title: "Animal Kingdom", accent: "from-emerald-500/40 to-lime-500/20" },
+  { slug: "everyday-nigeria", title: "Everyday Nigeria", accent: "from-emerald-700/50 to-amber-500/20" },
+  { slug: "folktales", title: "African Folktales", accent: "from-green-800/50 to-yellow-600/20" },
+  { slug: "market", title: "Market Morning", accent: "from-amber-600/40 to-red-700/20" },
+  { slug: "moonlight", title: "Moonlight Village", accent: "from-teal-700/45 to-amber-400/20" },
+  { slug: "space", title: "African Space", accent: "from-slate-700/45 to-emerald-500/20" },
+  { slug: "animals", title: "Wise Animals", accent: "from-lime-700/45 to-amber-500/20" },
 ];
 
 function greeting() {
@@ -115,7 +115,7 @@ function HomePage() {
             {activeChild ? `, ${activeChild.name}` : ""}
           </p>
           <h1 className="mt-1 font-serif text-4xl leading-tight md:text-5xl">
-            Ready for tonight&apos;s adventure?
+            Ready for tonight&apos;s tori?
           </h1>
 
           <Link
@@ -123,7 +123,7 @@ function HomePage() {
             className="mt-6 inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-semibold text-primary-foreground transition-transform hover:scale-[1.02]"
             style={{ background: "var(--gradient-lantern)", boxShadow: "var(--shadow-lantern)" }}
           >
-            <Sparkles className="h-4 w-4" /> Create tonight&apos;s story
+            <Sparkles className="h-4 w-4" /> Create tonight&apos;s tori
           </Link>
         </div>
       </div>
@@ -203,7 +203,7 @@ function HomePage() {
 
       {/* Collections */}
       <section className="mx-auto mt-12 max-w-4xl px-6">
-        <h2 className="mb-3 font-serif text-xl text-muted-foreground">Story worlds</h2>
+        <h2 className="mb-3 font-serif text-xl text-muted-foreground">Tori worlds</h2>
         <div className="grid grid-cols-2 gap-3 md:grid-cols-3">
           {collections.map((c) => (
             <Link

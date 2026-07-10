@@ -45,7 +45,7 @@ function Onboarding() {
     onSuccess: (row) => {
       setActiveChild(row.id);
       qc.invalidateQueries({ queryKey: ["children"] });
-      toast.success(`${row.name}'s DreamNest is ready ✨`);
+      toast.success(`${row.name}'s ToriKids is ready ✨`);
       navigate({ to: "/home", replace: true });
     },
     onError: (e) => toast.error((e as Error).message),
@@ -60,9 +60,9 @@ function Onboarding() {
           className="mt-8 rounded-3xl border border-border/60 bg-card/70 p-7 backdrop-blur-xl"
           style={{ boxShadow: "var(--shadow-book)" }}
         >
-          <h1 className="font-serif text-3xl">Who&apos;s the story for?</h1>
+          <h1 className="font-serif text-3xl">Parent consent</h1>
           <p className="mt-1 text-sm text-muted-foreground">
-            Tell us a little about your child so their stories feel just right.
+            You&apos;re setting up a child profile so ToriKids can create age-appropriate stories. A parent or guardian should manage this space.
           </p>
 
           <form
@@ -128,7 +128,7 @@ function Onboarding() {
               className="w-full rounded-full px-4 py-3 text-sm font-semibold text-primary-foreground disabled:opacity-50"
               style={{ background: "var(--gradient-lantern)", boxShadow: "var(--shadow-lantern)" }}
             >
-              {mutation.isPending ? "Building the nest…" : "Enter DreamNest"}
+              {mutation.isPending ? "Preparing stories…" : "Create child profile"}
             </button>
           </form>
         </div>

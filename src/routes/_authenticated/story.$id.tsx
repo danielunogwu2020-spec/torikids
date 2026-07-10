@@ -31,11 +31,6 @@ interface StoryPageContent {
   text: string;
   scene: string;
 }
-interface StoryActivity {
-  title: string;
-  description: string;
-}
-
 const SLEEP_OPTIONS = [
   { label: "Off", minutes: 0 },
   { label: "5m", minutes: 5 },
@@ -200,7 +195,7 @@ function StoryPage() {
       doc.text(story.title || "Tonight's Story", W / 2, titleY, { align: "center", maxWidth: W - M * 2 });
       doc.setFont("times", "italic");
       doc.setFontSize(12);
-      doc.text("A DreamNest bedtime story", W / 2, titleY + 28, { align: "center" });
+      doc.text("A ToriKids bedtime story", W / 2, titleY + 28, { align: "center" });
 
       // Story pages
       doc.setFont("times", "normal");
