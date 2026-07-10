@@ -22,37 +22,40 @@ export const Route = createFileRoute("/_authenticated/create")({
 const HEROES = [
   { emoji: "👦", label: "Me" },
   { emoji: "👧", label: "My sister" },
+  { emoji: "👵", label: "Grandma's helper" },
+  { emoji: "🥁", label: "Talking drummer" },
   { emoji: "🦁", label: "Lion" },
   { emoji: "🐘", label: "Elephant" },
-  { emoji: "🐇", label: "Rabbit" },
-  { emoji: "🦸", label: "Superhero" },
-  { emoji: "👸", label: "Princess" },
-  { emoji: "🤖", label: "Robot" },
-  { emoji: "🦖", label: "Dinosaur" },
+  { emoji: "🦜", label: "Clever parrot" },
+  { emoji: "🦸", label: "Kind superhero" },
+  { emoji: "🧺", label: "Market explorer" },
 ];
 const SETTINGS = [
-  { emoji: "🏰", label: "Castle" },
-  { emoji: "🚀", label: "Space" },
-  { emoji: "🌴", label: "Africa" },
-  { emoji: "🏝️", label: "Island" },
-  { emoji: "🌊", label: "Ocean" },
+  { emoji: "🏡", label: "Everyday Nigeria" },
+  { emoji: "🌳", label: "African folktale forest" },
+  { emoji: "🧺", label: "Busy market morning" },
+  { emoji: "🌧️", label: "Rainy compound" },
   { emoji: "🌙", label: "Moonlight village" },
-  { emoji: "🌳", label: "Jungle" },
-  { emoji: "❄️", label: "Snow kingdom" },
+  { emoji: "🌊", label: "Lagos lagoon" },
+  { emoji: "🚀", label: "African space adventure" },
+  { emoji: "🏜️", label: "Harmattan desert path" },
 ];
 const THEMES = [
-  { emoji: "💎", label: "Treasure" },
   { emoji: "🤝", label: "Friendship" },
-  { emoji: "✨", label: "Magic" },
-  { emoji: "🔬", label: "Science" },
-  { emoji: "🦁", label: "Courage" },
   { emoji: "💛", label: "Kindness" },
+  { emoji: "🙏", label: "Respect" },
+  { emoji: "🧘", label: "Patience" },
+  { emoji: "🦁", label: "Courage" },
   { emoji: "🤲", label: "Helping others" },
-  { emoji: "🕵️", label: "Mystery" },
-  { emoji: "😄", label: "Funny adventure" },
-  { emoji: "📚", label: "Learning" },
+  { emoji: "🗣️", label: "Saying sorry" },
+  { emoji: "📚", label: "Learning from elders" },
+  { emoji: "✨", label: "Gentle wonder" },
 ];
 const LENGTHS = [3, 5, 10, 15];
+const LANGUAGES = [
+  { key: "english", emoji: "🇬🇧", label: "English", description: "Warm, natural English with African flavour" },
+  { key: "pidgin", emoji: "🇳🇬", label: "Pidgin", description: "Soft Nigerian Pidgin for read-aloud time" },
+] as const;
 const NARRATORS = [
   { key: "alloy", label: "Warm Storyteller" },
   { key: "shimmer", label: "Gentle Grandma" },
@@ -61,11 +64,12 @@ const NARRATORS = [
 
 const WORLD_TO_SETTING: Record<string, string> = {
   moonlight: "Moonlight village",
-  "african-heritage": "Africa",
-  "bible-stories": "Ancient lands",
-  space: "Space",
-  ocean: "Ocean",
-  animals: "Jungle",
+  "everyday-nigeria": "Everyday Nigeria",
+  folktales: "African folktale forest",
+  market: "Busy market morning",
+  space: "African space adventure",
+  ocean: "Lagos lagoon",
+  animals: "African folktale forest",
 };
 
 function CreatePage() {
@@ -81,6 +85,7 @@ function CreatePage() {
   const [hero, setHero] = useState<string | null>(null);
   const [setting, setSetting] = useState<string | null>(null);
   const [theme, setTheme] = useState<string | null>(null);
+  const [language, setLanguage] = useState<"english" | "pidgin">("english");
   const [length, setLength] = useState<number>(5);
   const [narrator, setNarrator] = useState<string>("alloy");
 
@@ -98,6 +103,7 @@ function CreatePage() {
           hero: hero!,
           setting: setting!,
           theme: theme!,
+          language,
           lengthMinutes: length,
           narrator,
         },
@@ -113,13 +119,15 @@ function CreatePage() {
     (step === 1 && hero) ||
     (step === 2 && setting) ||
     (step === 3 && theme) ||
-    (step === 4 && length) ||
-    (step === 5 && narrator);
+    (step === 4 && language) ||
+    (step === 5 && length) ||
+    (step === 6 && narrator);
 
   const stepTitles = [
     "Who is tonight's hero?",
     "Where do we go?",
-    "What's the adventure?",
+    "What should the story teach?",
+    "Choose the language",
     "How long tonight?",
     "Choose the storyteller",
   ];
@@ -134,7 +142,7 @@ function CreatePage() {
           </div>
           <h2 className="font-serif text-3xl">Weaving your story…</h2>
           <p className="mt-2 text-sm text-muted-foreground">
-            Fireflies are gathering. The tree is listening. This takes about 30 seconds.
+            Nori is gathering warm story-light. This takes about 30 seconds.
           </p>
         </div>
       </div>
@@ -155,7 +163,7 @@ function CreatePage() {
         ) : (
           <Logo size="sm" />
         )}
-        <div className="text-xs text-muted-foreground">Step {step} of 5</div>
+        <div className="text-xs text-muted-foreground">Step {step} of 6</div>
       </header>
 
       <div className="relative z-10 mx-auto mt-4 max-w-2xl px-6">
@@ -163,7 +171,7 @@ function CreatePage() {
           <div
             className="h-full rounded-full transition-all"
             style={{
-              width: `${(step / 5) * 100}%`,
+              width: `${(step / 6) * 100}%`,
               background: "var(--gradient-lantern)",
             }}
           />
@@ -201,6 +209,27 @@ function CreatePage() {
             />
           )}
           {step === 4 && (
+            <div className="space-y-3">
+              {LANGUAGES.map((option) => (
+                <button
+                  key={option.key}
+                  onClick={() => setLanguage(option.key)}
+                  className={`flex w-full items-center gap-4 rounded-2xl border p-4 text-left transition-colors ${
+                    language === option.key
+                      ? "border-primary bg-primary/10"
+                      : "border-border bg-card/60"
+                  }`}
+                >
+                  <span className="text-3xl" aria-hidden>{option.emoji}</span>
+                  <span>
+                    <span className="block font-serif text-lg">{option.label}</span>
+                    <span className="text-xs text-muted-foreground">{option.description}</span>
+                  </span>
+                </button>
+              ))}
+            </div>
+          )}
+          {step === 5 && (
             <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
               {LENGTHS.map((n) => (
                 <button
@@ -218,7 +247,7 @@ function CreatePage() {
               ))}
             </div>
           )}
-          {step === 5 && (
+          {step === 6 && (
             <div className="space-y-3">
               {NARRATORS.map((n) => (
                 <button
@@ -239,7 +268,7 @@ function CreatePage() {
                   <div>
                     <div className="font-serif text-lg">{n.label}</div>
                     <div className="text-xs text-muted-foreground">
-                      Warm, calming bedtime voice
+              Calm read-aloud voice with background sound controls
                     </div>
                   </div>
                 </button>
@@ -249,7 +278,7 @@ function CreatePage() {
         </div>
 
         <div className="mt-10 flex justify-end">
-          {step < 5 ? (
+          {step < 6 ? (
             <button
               disabled={!canNext}
               onClick={() => setStep(step + 1)}

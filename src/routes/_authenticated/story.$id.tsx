@@ -31,11 +31,6 @@ interface StoryPageContent {
   text: string;
   scene: string;
 }
-interface StoryActivity {
-  title: string;
-  description: string;
-}
-
 const SLEEP_OPTIONS = [
   { label: "Off", minutes: 0 },
   { label: "5m", minutes: 5 },
@@ -63,7 +58,7 @@ function StoryPage() {
 
   const story = storyQ.data;
   const pages = (story?.pages as unknown as StoryPageContent[]) ?? [];
-  const activities = (story?.activities as unknown as StoryActivity[]) ?? [];
+  const discussionQuestions = (story?.discussion_questions as unknown as string[]) ?? [];
   const current = pages[pageIndex];
 
   const fav = useMutation({
@@ -200,7 +195,7 @@ function StoryPage() {
       doc.text(story.title || "Tonight's Story", W / 2, titleY, { align: "center", maxWidth: W - M * 2 });
       doc.setFont("times", "italic");
       doc.setFontSize(12);
-      doc.text("A DreamNest bedtime story", W / 2, titleY + 28, { align: "center" });
+      doc.text("A ToriKids bedtime story", W / 2, titleY + 28, { align: "center" });
 
       // Story pages
       doc.setFont("times", "normal");
@@ -219,7 +214,7 @@ function StoryPage() {
         doc.text(lines, M, M + 30);
       });
 
-      // Moral + activities
+      // Moral + discussion questions
       doc.addPage();
       doc.setFillColor(252, 246, 232);
       doc.rect(0, 0, W, H, "F");
@@ -231,23 +226,23 @@ function StoryPage() {
       doc.setFontSize(14);
       doc.text(doc.splitTextToSize(story.moral || "", W - M * 2), M, M + 28);
 
-      if (activities.length) {
+      if (discussionQuestions.length) {
         doc.setFont("times", "bold");
         doc.setFontSize(18);
-        doc.text("Try this together", M, M + 100);
+        doc.text("Talk about it", M, M + 100);
         doc.setFontSize(12);
         let y = M + 130;
-        activities.forEach((a, i) => {
+        discussionQuestions.forEach((question, i) => {
           doc.setFont("times", "bold");
-          doc.text(`${i + 1}. ${a.title}`, M, y);
+          doc.text(`${i + 1}.`, M, y);
           y += 18;
           doc.setFont("times", "normal");
-          const lines = doc.splitTextToSize(a.description, W - M * 2 - 12);
+          const lines = doc.splitTextToSize(question, W - M * 2 - 12);
           doc.text(lines, M + 12, y);
           y += lines.length * 16 + 12;
         });
       }
-      const safe = (story.title || "dreamnest-story").replace(/[^a-z0-9]+/gi, "-").toLowerCase();
+      const safe = (story.title || "torikids-story").replace(/[^a-z0-9]+/gi, "-").toLowerCase();
       doc.save(`${safe}.pdf`);
     } catch (e) {
       toast.error("Couldn't create PDF: " + (e as Error).message);
@@ -343,19 +338,18 @@ function StoryPage() {
             </div>
           )}
 
-          {isLast && activities.length > 0 && (
+          {isLast && discussionQuestions.length > 0 && (
             <div className="mt-5 rounded-2xl border border-accent/40 bg-accent/10 p-5">
               <div className="flex items-center gap-2 text-accent-foreground">
                 <Sparkles className="h-4 w-4" />
                 <p className="text-xs font-semibold uppercase tracking-widest">
-                  Try this together
+                  Talk about it
                 </p>
               </div>
               <ul className="mt-3 space-y-3">
-                {activities.map((a, i) => (
+                {discussionQuestions.map((question, i) => (
                   <li key={i}>
-                    <p className="font-serif text-lg">{a.title}</p>
-                    <p className="text-sm text-muted-foreground">{a.description}</p>
+                    <p className="font-serif text-lg">{question}</p>
                   </li>
                 ))}
               </ul>

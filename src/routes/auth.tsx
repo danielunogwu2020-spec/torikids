@@ -44,7 +44,7 @@ function AuthPage() {
           },
         });
         if (error) throw error;
-        toast.success("Welcome to DreamNest ✨");
+        toast.success("Welcome to ToriKids ✨");
       } else {
         const { error } = await supabase.auth.signInWithPassword({ email, password });
         if (error) throw error;
@@ -86,8 +86,8 @@ function AuthPage() {
           </h1>
           <p className="mt-1 text-sm text-muted-foreground">
             {mode === "signup"
-              ? "Create your parent account to give your child their own DreamNest."
-              : "Tuck yourself back into DreamNest."}
+              ? "Create your parent account to give your child their own ToriKids space."
+              : "Welcome back to ToriKids."}
           </p>
 
           <button
@@ -162,7 +162,7 @@ function AuthPage() {
           </form>
 
           <p className="mt-5 text-center text-sm text-muted-foreground">
-            {mode === "signup" ? "Already have an account?" : "New to DreamNest?"}{" "}
+            {mode === "signup" ? "Already have an account?" : "New to ToriKids?"}{" "}
             <button
               type="button"
               onClick={() => setMode(mode === "signup" ? "signin" : "signup")}

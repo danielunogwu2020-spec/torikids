@@ -8,7 +8,7 @@ interface Props {
 }
 
 /**
- * Nori — DreamNest's firefly companion — pops in with a welcome
+ * Nori — ToriKids' firefly companion — pops in with a welcome
  * message the first time a child opens the app each night.
  */
 export function NoriGreeting({ childName, storageKey = "dreamnest.nori.greeted" }: Props) {
@@ -62,7 +62,7 @@ export function NoriGreeting({ childName, storageKey = "dreamnest.nori.greeted" 
         <p className="text-xs font-semibold uppercase tracking-widest text-primary">Nori says</p>
         <p className="mt-1 font-serif text-base leading-snug">
           Hello{childName ? `, ${childName}` : ", little dreamer"}! <span aria-hidden>🌟</span> I&apos;m Nori.
-          I collect magical stories from all over the world. Shall we discover one together tonight?
+          I collect magical stories from homes, markets, forests, and moonlit villages. Shall we discover one together tonight?
         </p>
         <button
           onClick={dismiss}

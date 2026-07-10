@@ -70,9 +70,9 @@ function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
   );
 }
 
-const APP_TITLE = "DreamNest — Where every child's story begins";
+const APP_TITLE = "ToriKids — African bedtime stories";
 const APP_DESC =
-  "Personalized bedtime stories for children, brought to life with warm illustrations and gentle narration. Where every child's story begins.";
+  "Personalized African-first bedtime stories for children, with warm illustrations, gentle narration, and parent-child reflection.";
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
   head: () => ({
@@ -81,18 +81,18 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: APP_TITLE },
       { name: "description", content: APP_DESC },
-      { name: "author", content: "DreamNest" },
-      { name: "theme-color", content: "#1a1435" },
+      { name: "author", content: "ToriKids" },
+      { name: "theme-color", content: "#153826" },
       { property: "og:title", content: APP_TITLE },
       { property: "og:description", content: APP_DESC },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { title: "DREAMNEST" },
-      { property: "og:title", content: "DREAMNEST" },
-      { name: "twitter:title", content: "DREAMNEST" },
-      { name: "description", content: "A PLACE WHERE EVERY CHILD'S STORY BEGINS" },
-      { property: "og:description", content: "A PLACE WHERE EVERY CHILD'S STORY BEGINS" },
-      { name: "twitter:description", content: "A PLACE WHERE EVERY CHILD'S STORY BEGINS" },
+      { title: "TORIKIDS" },
+      { property: "og:title", content: "TORIKIDS" },
+      { name: "twitter:title", content: "TORIKIDS" },
+      { name: "description", content: "AFRICAN BEDTIME STORIES WITH HEART" },
+      { property: "og:description", content: "AFRICAN BEDTIME STORIES WITH HEART" },
+      { name: "twitter:description", content: "AFRICAN BEDTIME STORIES WITH HEART" },
       { property: "og:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/bfd1aa9e-ff24-4743-a4eb-5a9d479d28d2/id-preview-b34f399d--f4caaaa7-f382-4756-b6bc-74813b6d32fe.lovable.app-1783427517011.png" },
       { name: "twitter:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/bfd1aa9e-ff24-4743-a4eb-5a9d479d28d2/id-preview-b34f399d--f4caaaa7-f382-4756-b6bc-74813b6d32fe.lovable.app-1783427517011.png" },
     ],

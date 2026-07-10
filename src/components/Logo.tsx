@@ -13,10 +13,10 @@ export function Logo({ size = "md" }: { size?: "sm" | "md" | "lg" }) {
         <img src={noriAsset.url} alt="" className="h-full w-full object-contain drop-shadow" />
       </div>
       <div className="flex flex-col leading-none">
-        <span className={`font-serif ${textSize} font-semibold tracking-tight`}>DreamNest</span>
+        <span className={`font-serif ${textSize} font-semibold tracking-tight`}>ToriKids</span>
         {size !== "sm" && (
           <span className="text-[0.65rem] uppercase tracking-[0.18em] text-muted-foreground">
-            Where every child&apos;s story begins
+            African bedtime stories with heart
           </span>
         )}
       </div>
