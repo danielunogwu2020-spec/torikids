@@ -76,16 +76,19 @@ export type Database = {
           child_id: string
           cover_url: string | null
           created_at: string
+          discussion_questions: Json
           error_message: string | null
           hero: string
           id: string
           is_favorite: boolean
+          language: string
           last_read_at: string | null
           length_minutes: number
           moral: string | null
           narrator: string
           pages: Json
           parent_id: string
+          scene_urls: Json
           setting: string
           status: Database["public"]["Enums"]["story_status"]
           theme: string
@@ -98,16 +101,19 @@ export type Database = {
           child_id: string
           cover_url?: string | null
           created_at?: string
+          discussion_questions?: Json
           error_message?: string | null
           hero: string
           id?: string
           is_favorite?: boolean
+          language?: string
           last_read_at?: string | null
           length_minutes: number
           moral?: string | null
           narrator: string
           pages?: Json
           parent_id: string
+          scene_urls?: Json
           setting: string
           status?: Database["public"]["Enums"]["story_status"]
           theme: string
@@ -120,16 +126,19 @@ export type Database = {
           child_id?: string
           cover_url?: string | null
           created_at?: string
+          discussion_questions?: Json
           error_message?: string | null
           hero?: string
           id?: string
           is_favorite?: boolean
+          language?: string
           last_read_at?: string | null
           length_minutes?: number
           moral?: string | null
           narrator?: string
           pages?: Json
           parent_id?: string
+          scene_urls?: Json
           setting?: string
           status?: Database["public"]["Enums"]["story_status"]
           theme?: string
