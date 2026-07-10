@@ -56,10 +56,6 @@ class Engine {
   }
 
 
-  async unlock() {
-    const ctx = this.ensure();
-    if (ctx.state === "suspended") await ctx.resume().catch(() => {});
-  }
 
   setNarratorVolume(v: number) {
     this.narratorVol = v;
