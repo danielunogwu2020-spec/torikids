@@ -47,8 +47,8 @@ function Landing() {
             <span className="text-primary italic">begins.</span>
           </h1>
           <p className="mt-6 max-w-md text-lg text-muted-foreground">
-            DreamNest turns bedtime into a magical world. Your child chooses the hero, the place,
-            the adventure — and a warm, personalized story appears, ready to be read together.
+            ToriKids turns bedtime into warm African-first stories. Your child chooses the hero,
+            the place, the lesson — and a gentle story appears, ready to be read together.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Link
@@ -56,7 +56,7 @@ function Landing() {
               className="rounded-full px-6 py-3 text-sm font-semibold text-primary-foreground transition-transform hover:scale-[1.02]"
               style={{ background: "var(--gradient-lantern)", boxShadow: "var(--shadow-lantern)" }}
             >
-              Enter DreamNest
+              Enter ToriKids
             </Link>
             <a
               href="#how"
@@ -103,12 +103,12 @@ function Landing() {
             {
               icon: Sparkles,
               title: "Build the story",
-              body: "Pick a hero, a place, an adventure. Six magical taps and it&apos;s tonight&apos;s story.",
+              body: "Pick a hero, a place, a lesson, and a language. Six gentle taps and it&apos;s tonight&apos;s story.",
             },
             {
               icon: BookOpen,
               title: "Read together",
-              body: "A warm illustrated storybook — with narration in a gentle grandparent voice.",
+              body: "A warm illustrated storybook — with narration, soft background sound, and discussion questions.",
             },
             {
               icon: Moon,
@@ -143,7 +143,7 @@ function Landing() {
             <div>
               <h3 className="font-serif text-3xl md:text-4xl">Enter another world.</h3>
               <p className="mt-2 max-w-xl text-muted-foreground">
-                Children don&apos;t open DreamNest — they enter it.
+                Children don&apos;t just read ToriKids — they enter a story with heart.
               </p>
               <Link
                 to="/auth"
@@ -158,7 +158,7 @@ function Landing() {
       </section>
 
       <footer className="relative z-10 border-t border-border/40 py-8 text-center text-xs text-muted-foreground">
-        DreamNest · Where every child&apos;s story begins
+        ToriKids · African bedtime stories with heart
       </footer>
     </div>
   );

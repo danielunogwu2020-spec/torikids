@@ -17,7 +17,7 @@ const items: NavItem[] = [
 export function BottomNav() {
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   return (
-    <nav className="fixed inset-x-0 bottom-0 z-40 border-t border-border/60 bg-[oklch(0.15_0.05_275_/_0.85)] backdrop-blur-xl">
+    <nav className="fixed inset-x-0 bottom-0 z-40 border-t border-border/60 bg-[oklch(0.14_0.045_150_/_0.88)] backdrop-blur-xl">
       <div className="mx-auto flex max-w-2xl items-center justify-around px-4 py-2 pb-[max(0.5rem,env(safe-area-inset-bottom))]">
         {items.map(({ to, label, icon: Icon, primary }) => {
           const active = pathname === to || pathname.startsWith(to + "/");
