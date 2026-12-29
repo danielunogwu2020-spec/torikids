@@ -8,7 +8,7 @@ import { Chip, Nori, PrimaryButton, Screen, SectionTitle } from "@/components/tk
 import { Shelf } from "@/components/ui/Shelf";
 import { Text } from "@/components/ui/Text";
 import { refreshAppData, setActiveChild, useAppData, type StorySummary } from "@/lib/app-data";
-import { useSession } from "@/lib/session";
+import { useSession } from "@/lib/supabase-auth";
 import { radius } from "@/lib/theme";
 
 function greeting(): string {

@@ -1,4 +1,4 @@
-import noriAsset from "@/assets/nori.png.asset.json";
+import noriAsset from "@/assets/nori-flying.png.asset.json";
 
 export function Logo({ size = "md" }: { size?: "sm" | "md" | "lg" }) {
   const textSize = size === "lg" ? "text-3xl" : size === "sm" ? "text-lg" : "text-2xl";

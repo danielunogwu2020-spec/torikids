@@ -11,7 +11,7 @@ interface Props {
  * Nori — ToriKids' firefly companion — pops in with a welcome
  * message the first time a child opens the app each night.
  */
-export function NoriGreeting({ childName, storageKey = "dreamnest.nori.greeted" }: Props) {
+export function NoriGreeting({ childName, storageKey = "torikids.nori.greeted" }: Props) {
   const [show, setShow] = useState(false);
 
   useEffect(() => {

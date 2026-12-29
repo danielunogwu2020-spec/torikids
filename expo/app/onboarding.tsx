@@ -7,7 +7,7 @@ import { Chip, Nori, Problem, Screen } from "@/components/tk";
 import { Text } from "@/components/ui/Text";
 import { ApiError, createChild, createStory } from "@/lib/api.gen";
 import { refreshAppData, setActiveChild, type Child } from "@/lib/app-data";
-import { useSession } from "@/lib/session";
+import { useSession } from "@/lib/supabase-auth";
 import { THEMES } from "@/lib/story-options";
 
 // Sign-up → child → theme → listen. Everything else about the first story is chosen for the parent.

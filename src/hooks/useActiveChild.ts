@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 
-const KEY = "dreamnest.active-child";
+const KEY = "torikids.active-child";
 
 export function useActiveChild() {
   const [id, setId] = useState<string | null>(null);

@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { Logo } from "@/components/Logo";
 import { Fireflies } from "@/components/Fireflies";
-import authHero from "@/assets/auth-hero.jpg";
+import heroAsset from "@/assets/torikids-hero.jpg.asset.json";
 import landscape from "@/assets/home-landscape.jpg";
 import { Sparkles, Moon, BookOpen, Heart } from "lucide-react";
 
@@ -81,17 +81,12 @@ function Landing() {
             style={{ boxShadow: "var(--shadow-book)" }}
           >
             <img
-              src={authHero}
-              alt="A magical glowing storybook opening at night with fireflies"
+              src={heroAsset.url}
+              alt="ToriKids — Nori the firefly under a starry night sky"
               width={1408}
               height={1600}
               className="h-full w-full object-cover"
             />
-            <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[oklch(0.13_0.05_275)] to-transparent p-6">
-              <p className="font-serif text-lg italic text-moon">
-                &ldquo;Once upon a moonlit tree, a story was waiting just for you…&rdquo;
-              </p>
-            </div>
           </div>
         </div>
       </section>
