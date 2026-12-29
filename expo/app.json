@@ -1,13 +1,17 @@
 {
   "expo": {
-    "name": "Storyland Adventures",
+    "name": "ToriKids",
     "slug": "pf4caaaa7f3824756b6bc74813b6d32fe",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
-    "userInterfaceStyle": "automatic",
+    "userInterfaceStyle": "dark",
     "scheme": "pf4caaaa7f3824756b6bc74813b6d32fe",
-    "platforms": ["ios", "android", "web"],
+    "platforms": [
+      "ios",
+      "android",
+      "web"
+    ],
     "ios": {
       "supportsTablet": false,
       "requireFullScreen": true,
@@ -24,7 +28,14 @@
       "expo-status-bar",
       "expo-web-browser",
       "expo-image",
-      "expo-font"
+      "expo-font",
+      "expo-secure-store",
+      [
+        "expo-audio",
+        {
+          "microphonePermission": "ToriKids records your voice reading a story page, so your child can hear you at bedtime."
+        }
+      ]
     ],
     "android": {
       "package": "app.storylandadventures.v7bpsx"

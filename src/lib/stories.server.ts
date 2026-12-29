@@ -24,6 +24,7 @@ export async function generateStoryText(input: {
   lengthMinutes: number;
   interests: string[];
   memory: string | null;
+  culture?: string | null;
 }): Promise<StoryPayload> {
   const key = process.env.LOVABLE_API_KEY;
   if (!key) throw new Error("Missing LOVABLE_API_KEY");
@@ -87,7 +88,7 @@ Hero: ${input.hero}
 Setting: ${input.setting}
 Adventure theme / lesson: ${input.theme}
 Language: ${input.language === "pidgin" ? "Nigerian Pidgin" : "English"}
-${input.interests.length ? `Child's interests: ${input.interests.join(", ")}` : ""}
+${input.culture ? `Child's culture / heritage (reflect it warmly in names, food, greetings and places): ${input.culture}\n` : ""}${input.interests.length ? `Child's interests: ${input.interests.join(", ")}` : ""}
 ${input.memory ? `Optional continuity from a previous story (weave in gently if it fits, otherwise ignore): ${input.memory}` : ""}`;
 
   const res = await fetch(`${GATEWAY}/chat/completions`, {

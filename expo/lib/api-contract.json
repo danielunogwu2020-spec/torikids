@@ -1,0 +1,719 @@
+{
+  "apiVersion": 1,
+  "unknownEnumValue": "__unknown__",
+  "operations": [
+    {
+      "name": "createChild",
+      "method": "POST",
+      "path": "/api/public/children",
+      "file": "src/routes/api/public/children.ts",
+      "public": false,
+      "input": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 40
+          },
+          "age": {
+            "type": "integer",
+            "minimum": 2,
+            "maximum": 12
+          },
+          "culture": {
+            "type": "string",
+            "maxLength": 40
+          }
+        },
+        "required": [
+          "name",
+          "age"
+        ]
+      },
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000)$"
+          },
+          "name": {
+            "type": "string"
+          },
+          "age": {
+            "type": "number"
+          },
+          "culture": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "age",
+          "culture"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "createStory",
+      "method": "POST",
+      "path": "/api/public/stories",
+      "file": "src/routes/api/public/stories.ts",
+      "summary": "Writes a new story for a child. Answers 402 when the plan's stories are used up.",
+      "public": false,
+      "input": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "childId": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000)$"
+          },
+          "hero": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 60
+          },
+          "setting": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 60
+          },
+          "theme": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 60
+          },
+          "language": {
+            "default": "english",
+            "type": "string",
+            "enum": [
+              "english",
+              "pidgin"
+            ]
+          },
+          "lengthMinutes": {
+            "default": 5,
+            "type": "integer",
+            "minimum": 3,
+            "maximum": 15
+          },
+          "narrator": {
+            "default": "alloy",
+            "type": "string",
+            "enum": [
+              "alloy",
+              "shimmer",
+              "onyx"
+            ]
+          }
+        },
+        "required": [
+          "childId",
+          "hero",
+          "setting",
+          "theme"
+        ]
+      },
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000)$"
+          },
+          "childId": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000)$"
+          },
+          "title": {
+            "type": "string"
+          },
+          "hero": {
+            "type": "string"
+          },
+          "setting": {
+            "type": "string"
+          },
+          "theme": {
+            "type": "string"
+          },
+          "minutes": {
+            "type": "number"
+          },
+          "ready": {
+            "type": "boolean"
+          },
+          "favorite": {
+            "type": "boolean"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d(?::[0-5]\\d(?:\\.\\d+)?)?(?:Z|([+-]\\d{2}:\\d{2})))$"
+          },
+          "moral": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "narrator": {
+            "type": "string"
+          },
+          "language": {
+            "type": "string"
+          },
+          "pages": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "text": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "text"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "questions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "id",
+          "childId",
+          "title",
+          "hero",
+          "setting",
+          "theme",
+          "minutes",
+          "ready",
+          "favorite",
+          "createdAt",
+          "moral",
+          "narrator",
+          "language",
+          "pages",
+          "questions"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "deleteAccount",
+      "method": "DELETE",
+      "path": "/api/public/account",
+      "file": "src/routes/api/public/account.ts",
+      "summary": "Deletes the parent's account with every child profile and story.",
+      "public": false,
+      "input": null,
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "ok": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "ok"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "deleteChild",
+      "method": "DELETE",
+      "path": "/api/public/children/$id",
+      "file": "src/routes/api/public/children.$id.ts",
+      "summary": "Deletes a child profile and that child's stories.",
+      "public": false,
+      "input": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000)$"
+          }
+        },
+        "required": [
+          "id"
+        ]
+      },
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "ok": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "ok"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "getAccount",
+      "method": "GET",
+      "path": "/api/public/account",
+      "file": "src/routes/api/public/account.ts",
+      "summary": "The signed-in parent's plan and how much of it is used.",
+      "public": false,
+      "input": null,
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "email": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "premium": {
+            "type": "boolean"
+          },
+          "billingInterval": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "renewsAt": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time",
+                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d(?::[0-5]\\d(?:\\.\\d+)?)?(?:Z|([+-]\\d{2}:\\d{2})))$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "childProfiles": {
+            "type": "number"
+          },
+          "childProfileLimit": {
+            "type": "number"
+          },
+          "storiesUsed": {
+            "type": "number"
+          },
+          "storyLimit": {
+            "type": "number"
+          },
+          "storyLimitMonthly": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "email",
+          "premium",
+          "billingInterval",
+          "renewsAt",
+          "childProfiles",
+          "childProfileLimit",
+          "storiesUsed",
+          "storyLimit",
+          "storyLimitMonthly"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "getStory",
+      "method": "GET",
+      "path": "/api/public/stories/$id",
+      "file": "src/routes/api/public/stories.$id.ts",
+      "public": false,
+      "input": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000)$"
+          }
+        },
+        "required": [
+          "id"
+        ]
+      },
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000)$"
+          },
+          "childId": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000)$"
+          },
+          "title": {
+            "type": "string"
+          },
+          "hero": {
+            "type": "string"
+          },
+          "setting": {
+            "type": "string"
+          },
+          "theme": {
+            "type": "string"
+          },
+          "minutes": {
+            "type": "number"
+          },
+          "ready": {
+            "type": "boolean"
+          },
+          "favorite": {
+            "type": "boolean"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d(?::[0-5]\\d(?:\\.\\d+)?)?(?:Z|([+-]\\d{2}:\\d{2})))$"
+          },
+          "moral": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "narrator": {
+            "type": "string"
+          },
+          "language": {
+            "type": "string"
+          },
+          "pages": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "text": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "text"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "questions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "id",
+          "childId",
+          "title",
+          "hero",
+          "setting",
+          "theme",
+          "minutes",
+          "ready",
+          "favorite",
+          "createdAt",
+          "moral",
+          "narrator",
+          "language",
+          "pages",
+          "questions"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "getStoryCover",
+      "method": "GET",
+      "path": "/api/public/story-cover/$id",
+      "file": "src/routes/api/public/story-cover.$id.ts",
+      "summary": "A story's cover as a data URL; painted once on first request, then stored. The phone keeps its own copy.",
+      "public": false,
+      "input": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000)$"
+          }
+        },
+        "required": [
+          "id"
+        ]
+      },
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "cover": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "cover"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "listChildren",
+      "method": "GET",
+      "path": "/api/public/children",
+      "file": "src/routes/api/public/children.ts",
+      "public": false,
+      "input": null,
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "children": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "format": "uuid",
+                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000)$"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "age": {
+                  "type": "number"
+                },
+                "culture": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "id",
+                "name",
+                "age",
+                "culture"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "children"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "listStories",
+      "method": "GET",
+      "path": "/api/public/stories",
+      "file": "src/routes/api/public/stories.ts",
+      "summary": "The parent's stories, newest first, without covers so the shelf loads fast.",
+      "public": false,
+      "input": null,
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "stories": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "format": "uuid",
+                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000)$"
+                },
+                "childId": {
+                  "type": "string",
+                  "format": "uuid",
+                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000)$"
+                },
+                "title": {
+                  "type": "string"
+                },
+                "hero": {
+                  "type": "string"
+                },
+                "setting": {
+                  "type": "string"
+                },
+                "theme": {
+                  "type": "string"
+                },
+                "minutes": {
+                  "type": "number"
+                },
+                "ready": {
+                  "type": "boolean"
+                },
+                "favorite": {
+                  "type": "boolean"
+                },
+                "createdAt": {
+                  "type": "string",
+                  "format": "date-time",
+                  "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d(?::[0-5]\\d(?:\\.\\d+)?)?(?:Z|([+-]\\d{2}:\\d{2})))$"
+                }
+              },
+              "required": [
+                "id",
+                "childId",
+                "title",
+                "hero",
+                "setting",
+                "theme",
+                "minutes",
+                "ready",
+                "favorite",
+                "createdAt"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "stories"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "narrateStoryPage",
+      "method": "POST",
+      "path": "/api/public/story-narration/$id",
+      "file": "src/routes/api/public/story-narration.$id.ts",
+      "summary": "One page of a story read aloud in the story's narrator voice, as base64 MP3.",
+      "public": false,
+      "input": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000)$"
+          },
+          "page": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 40
+          }
+        },
+        "required": [
+          "id",
+          "page"
+        ]
+      },
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "audioBase64": {
+            "type": "string"
+          },
+          "mimeType": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "audioBase64",
+          "mimeType"
+        ],
+        "additionalProperties": false
+      }
+    }
+  ],
+  "sources": {
+    "expo/lib/lovable-api-version.ts": "sha256:bbc28bb4d07a1e7199dd69f190bbfaac8cdd318c897aebaf1647153f5536ce16",
+    "src/integrations/supabase/client.server.ts": "sha256:f3b4c85383ade973fa5f5cb21e913beda4ac0d7205c536c53bc58e7f831dc580",
+    "src/lib/api-auth.server.ts": "sha256:d021271dc0a50f3a082f494753c2dd8256bb6a0cfd2b501dc6c5830a55d4ea14",
+    "src/lib/api-route.ts": "sha256:329612f84a59df70d8ffd91640bb35d99fb8adaab52d1a785ce5b2f804d4ad9c",
+    "src/lib/api-schemas/torikids.ts": "sha256:67457205f5dc0548e52e7cf42a3b4796908fda3ce7e78fd18509eed40f1969fc",
+    "src/lib/narration.server.ts": "sha256:fc24322a9c2ea4fe8c123dc05729b7012db0c868099356517f204499fc9d4d1b",
+    "src/lib/plan-limits.ts": "sha256:d092fb6e353098e193263d663c0e1600bff922c4d7500e48ebc8aefdf412b76f",
+    "src/lib/plan.server.ts": "sha256:63442e0004f6873b01212ffe5c3f4615d5c4c4943658210b0e90c226d555058c",
+    "src/lib/stories.server.ts": "sha256:0e63c9df6edbcb84fe1998b03677c10baad825cf801bc9605379c323361bfd62",
+    "src/routes/api/public/account.ts": "sha256:c4b9c11096ab073cc249e3c0cce266088b1ab0df12834ed39575356927541f87",
+    "src/routes/api/public/children.$id.ts": "sha256:72d82c07d3b54b23b044da154e7ebafd969cc0f1777a56191642781b21e30741",
+    "src/routes/api/public/children.ts": "sha256:0c9a5e9ee4c2c74abde58172720790230892667a8f56685caba2715a70b510ac",
+    "src/routes/api/public/stories.$id.ts": "sha256:f443b227ebaece335ab0e0c720fe0a4caf4592704fd8ff2d28d1502fb5110b41",
+    "src/routes/api/public/stories.ts": "sha256:076c91dac70527ab722eb9d9ed82e89196b6ea107e8abfc0d5f0b79d1e228c81",
+    "src/routes/api/public/story-cover.$id.ts": "sha256:9586f7cca6e70ac87032c0a4e433dbdb82abf011f924b05d511e40193f4277b8",
+    "src/routes/api/public/story-narration.$id.ts": "sha256:62b04380cda0fa21c771787d58784e47902f2f25eaf6d0731232db15db7fe443",
+    "src/routes/api/public/version.ts": "sha256:a0e9680baf0700f6716d068920d21c470034b70aa4461ab38f1d02f25bf5c49b"
+  }
+}

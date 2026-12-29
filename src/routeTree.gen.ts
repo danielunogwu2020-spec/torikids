@@ -9,21 +9,33 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
-import { Route as AuthRouteImport } from './routes/auth'
-import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as ApiTtsRouteImport } from './routes/api/tts'
-import { Route as AuthenticatedOnboardingRouteImport } from './routes/_authenticated/onboarding'
-import { Route as AuthenticatedLibraryRouteImport } from './routes/_authenticated/library'
-import { Route as AuthenticatedHomeRouteImport } from './routes/_authenticated/home'
-import { Route as AuthenticatedFamilyRouteImport } from './routes/_authenticated/family'
+import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
+import { Route as AuthRouteImport } from './routes/auth'
+import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as AuthenticatedCreateRouteImport } from './routes/_authenticated/create'
+import { Route as AuthenticatedFamilyRouteImport } from './routes/_authenticated/family'
+import { Route as AuthenticatedHomeRouteImport } from './routes/_authenticated/home'
+import { Route as AuthenticatedLibraryRouteImport } from './routes/_authenticated/library'
+import { Route as AuthenticatedOnboardingRouteImport } from './routes/_authenticated/onboarding'
+import { Route as ApiTtsRouteImport } from './routes/api/tts'
 import { Route as AuthenticatedStoryIdRouteImport } from './routes/_authenticated/story.$id'
+import { Route as ApiPublicAccountRouteImport } from './routes/api/public/account'
+import { Route as ApiPublicChildrenRouteImport } from './routes/api/public/children'
+import { Route as ApiPublicStoriesRouteImport } from './routes/api/public/stories'
+import { Route as ApiPublicVersionRouteImport } from './routes/api/public/version'
+import { Route as ApiPublicChildrenIdRouteImport } from './routes/api/public/children.$id'
+import { Route as ApiPublicStoriesIdRouteImport } from './routes/api/public/stories.$id'
+import { Route as ApiPublicStoryCoverIdRouteImport } from './routes/api/public/story-cover.$id'
+import { Route as ApiPublicStoryNarrationIdRouteImport } from './routes/api/public/story-narration.$id'
 
-const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
-  id: '/sitemap.xml',
-  path: '/sitemap.xml',
+const IndexRoute = IndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
+  id: '/_authenticated',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AuthRoute = AuthRouteImport.update({
@@ -31,33 +43,14 @@ const AuthRoute = AuthRouteImport.update({
   path: '/auth',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
-  id: '/_authenticated',
+const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
+  id: '/sitemap.xml',
+  path: '/sitemap.xml',
   getParentRoute: () => rootRouteImport,
 } as any)
-const IndexRoute = IndexRouteImport.update({
-  id: '/',
-  path: '/',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ApiTtsRoute = ApiTtsRouteImport.update({
-  id: '/api/tts',
-  path: '/api/tts',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AuthenticatedOnboardingRoute = AuthenticatedOnboardingRouteImport.update({
-  id: '/onboarding',
-  path: '/onboarding',
-  getParentRoute: () => AuthenticatedRouteRoute,
-} as any)
-const AuthenticatedLibraryRoute = AuthenticatedLibraryRouteImport.update({
-  id: '/library',
-  path: '/library',
-  getParentRoute: () => AuthenticatedRouteRoute,
-} as any)
-const AuthenticatedHomeRoute = AuthenticatedHomeRouteImport.update({
-  id: '/home',
-  path: '/home',
+const AuthenticatedCreateRoute = AuthenticatedCreateRouteImport.update({
+  id: '/create',
+  path: '/create',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
 const AuthenticatedFamilyRoute = AuthenticatedFamilyRouteImport.update({
@@ -65,16 +58,72 @@ const AuthenticatedFamilyRoute = AuthenticatedFamilyRouteImport.update({
   path: '/family',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
-const AuthenticatedCreateRoute = AuthenticatedCreateRouteImport.update({
-  id: '/create',
-  path: '/create',
+const AuthenticatedHomeRoute = AuthenticatedHomeRouteImport.update({
+  id: '/home',
+  path: '/home',
   getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedLibraryRoute = AuthenticatedLibraryRouteImport.update({
+  id: '/library',
+  path: '/library',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedOnboardingRoute = AuthenticatedOnboardingRouteImport.update({
+  id: '/onboarding',
+  path: '/onboarding',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const ApiTtsRoute = ApiTtsRouteImport.update({
+  id: '/api/tts',
+  path: '/api/tts',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const AuthenticatedStoryIdRoute = AuthenticatedStoryIdRouteImport.update({
   id: '/story/$id',
   path: '/story/$id',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const ApiPublicAccountRoute = ApiPublicAccountRouteImport.update({
+  id: '/api/public/account',
+  path: '/api/public/account',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicChildrenRoute = ApiPublicChildrenRouteImport.update({
+  id: '/api/public/children',
+  path: '/api/public/children',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicStoriesRoute = ApiPublicStoriesRouteImport.update({
+  id: '/api/public/stories',
+  path: '/api/public/stories',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicVersionRoute = ApiPublicVersionRouteImport.update({
+  id: '/api/public/version',
+  path: '/api/public/version',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicChildrenIdRoute = ApiPublicChildrenIdRouteImport.update({
+  id: '/$id',
+  path: '/$id',
+  getParentRoute: () => ApiPublicChildrenRoute,
+} as any)
+const ApiPublicStoriesIdRoute = ApiPublicStoriesIdRouteImport.update({
+  id: '/$id',
+  path: '/$id',
+  getParentRoute: () => ApiPublicStoriesRoute,
+} as any)
+const ApiPublicStoryCoverIdRoute = ApiPublicStoryCoverIdRouteImport.update({
+  id: '/api/public/story-cover/$id',
+  path: '/api/public/story-cover/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicStoryNarrationIdRoute =
+  ApiPublicStoryNarrationIdRouteImport.update({
+    id: '/api/public/story-narration/$id',
+    path: '/api/public/story-narration/$id',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -87,6 +136,14 @@ export interface FileRoutesByFullPath {
   '/onboarding': typeof AuthenticatedOnboardingRoute
   '/api/tts': typeof ApiTtsRoute
   '/story/$id': typeof AuthenticatedStoryIdRoute
+  '/api/public/account': typeof ApiPublicAccountRoute
+  '/api/public/children': typeof ApiPublicChildrenRouteWithChildren
+  '/api/public/stories': typeof ApiPublicStoriesRouteWithChildren
+  '/api/public/version': typeof ApiPublicVersionRoute
+  '/api/public/children/$id': typeof ApiPublicChildrenIdRoute
+  '/api/public/stories/$id': typeof ApiPublicStoriesIdRoute
+  '/api/public/story-cover/$id': typeof ApiPublicStoryCoverIdRoute
+  '/api/public/story-narration/$id': typeof ApiPublicStoryNarrationIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -99,6 +156,14 @@ export interface FileRoutesByTo {
   '/onboarding': typeof AuthenticatedOnboardingRoute
   '/api/tts': typeof ApiTtsRoute
   '/story/$id': typeof AuthenticatedStoryIdRoute
+  '/api/public/account': typeof ApiPublicAccountRoute
+  '/api/public/children': typeof ApiPublicChildrenRouteWithChildren
+  '/api/public/stories': typeof ApiPublicStoriesRouteWithChildren
+  '/api/public/version': typeof ApiPublicVersionRoute
+  '/api/public/children/$id': typeof ApiPublicChildrenIdRoute
+  '/api/public/stories/$id': typeof ApiPublicStoriesIdRoute
+  '/api/public/story-cover/$id': typeof ApiPublicStoryCoverIdRoute
+  '/api/public/story-narration/$id': typeof ApiPublicStoryNarrationIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -113,6 +178,14 @@ export interface FileRoutesById {
   '/_authenticated/onboarding': typeof AuthenticatedOnboardingRoute
   '/api/tts': typeof ApiTtsRoute
   '/_authenticated/story/$id': typeof AuthenticatedStoryIdRoute
+  '/api/public/account': typeof ApiPublicAccountRoute
+  '/api/public/children': typeof ApiPublicChildrenRouteWithChildren
+  '/api/public/stories': typeof ApiPublicStoriesRouteWithChildren
+  '/api/public/version': typeof ApiPublicVersionRoute
+  '/api/public/children/$id': typeof ApiPublicChildrenIdRoute
+  '/api/public/stories/$id': typeof ApiPublicStoriesIdRoute
+  '/api/public/story-cover/$id': typeof ApiPublicStoryCoverIdRoute
+  '/api/public/story-narration/$id': typeof ApiPublicStoryNarrationIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -127,6 +200,14 @@ export interface FileRouteTypes {
     | '/onboarding'
     | '/api/tts'
     | '/story/$id'
+    | '/api/public/account'
+    | '/api/public/children'
+    | '/api/public/stories'
+    | '/api/public/version'
+    | '/api/public/children/$id'
+    | '/api/public/stories/$id'
+    | '/api/public/story-cover/$id'
+    | '/api/public/story-narration/$id'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -139,6 +220,14 @@ export interface FileRouteTypes {
     | '/onboarding'
     | '/api/tts'
     | '/story/$id'
+    | '/api/public/account'
+    | '/api/public/children'
+    | '/api/public/stories'
+    | '/api/public/version'
+    | '/api/public/children/$id'
+    | '/api/public/stories/$id'
+    | '/api/public/story-cover/$id'
+    | '/api/public/story-narration/$id'
   id:
     | '__root__'
     | '/'
@@ -152,6 +241,14 @@ export interface FileRouteTypes {
     | '/_authenticated/onboarding'
     | '/api/tts'
     | '/_authenticated/story/$id'
+    | '/api/public/account'
+    | '/api/public/children'
+    | '/api/public/stories'
+    | '/api/public/version'
+    | '/api/public/children/$id'
+    | '/api/public/stories/$id'
+    | '/api/public/story-cover/$id'
+    | '/api/public/story-narration/$id'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -160,22 +257,21 @@ export interface RootRouteChildren {
   AuthRoute: typeof AuthRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   ApiTtsRoute: typeof ApiTtsRoute
+  ApiPublicAccountRoute: typeof ApiPublicAccountRoute
+  ApiPublicChildrenRoute: typeof ApiPublicChildrenRouteWithChildren
+  ApiPublicStoriesRoute: typeof ApiPublicStoriesRouteWithChildren
+  ApiPublicVersionRoute: typeof ApiPublicVersionRoute
+  ApiPublicStoryCoverIdRoute: typeof ApiPublicStoryCoverIdRoute
+  ApiPublicStoryNarrationIdRoute: typeof ApiPublicStoryNarrationIdRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/sitemap.xml': {
-      id: '/sitemap.xml'
-      path: '/sitemap.xml'
-      fullPath: '/sitemap.xml'
-      preLoaderRoute: typeof SitemapDotxmlRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/auth': {
-      id: '/auth'
-      path: '/auth'
-      fullPath: '/auth'
-      preLoaderRoute: typeof AuthRouteImport
+    '/': {
+      id: '/'
+      path: '/'
+      fullPath: '/'
+      preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/_authenticated': {
@@ -185,39 +281,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedRouteRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/': {
-      id: '/'
-      path: '/'
-      fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
+    '/auth': {
+      id: '/auth'
+      path: '/auth'
+      fullPath: '/auth'
+      preLoaderRoute: typeof AuthRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/api/tts': {
-      id: '/api/tts'
-      path: '/api/tts'
-      fullPath: '/api/tts'
-      preLoaderRoute: typeof ApiTtsRouteImport
+    '/sitemap.xml': {
+      id: '/sitemap.xml'
+      path: '/sitemap.xml'
+      fullPath: '/sitemap.xml'
+      preLoaderRoute: typeof SitemapDotxmlRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/_authenticated/onboarding': {
-      id: '/_authenticated/onboarding'
-      path: '/onboarding'
-      fullPath: '/onboarding'
-      preLoaderRoute: typeof AuthenticatedOnboardingRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
-    }
-    '/_authenticated/library': {
-      id: '/_authenticated/library'
-      path: '/library'
-      fullPath: '/library'
-      preLoaderRoute: typeof AuthenticatedLibraryRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
-    }
-    '/_authenticated/home': {
-      id: '/_authenticated/home'
-      path: '/home'
-      fullPath: '/home'
-      preLoaderRoute: typeof AuthenticatedHomeRouteImport
+    '/_authenticated/create': {
+      id: '/_authenticated/create'
+      path: '/create'
+      fullPath: '/create'
+      preLoaderRoute: typeof AuthenticatedCreateRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
     '/_authenticated/family': {
@@ -227,12 +309,33 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedFamilyRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
-    '/_authenticated/create': {
-      id: '/_authenticated/create'
-      path: '/create'
-      fullPath: '/create'
-      preLoaderRoute: typeof AuthenticatedCreateRouteImport
+    '/_authenticated/home': {
+      id: '/_authenticated/home'
+      path: '/home'
+      fullPath: '/home'
+      preLoaderRoute: typeof AuthenticatedHomeRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/library': {
+      id: '/_authenticated/library'
+      path: '/library'
+      fullPath: '/library'
+      preLoaderRoute: typeof AuthenticatedLibraryRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/onboarding': {
+      id: '/_authenticated/onboarding'
+      path: '/onboarding'
+      fullPath: '/onboarding'
+      preLoaderRoute: typeof AuthenticatedOnboardingRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/api/tts': {
+      id: '/api/tts'
+      path: '/api/tts'
+      fullPath: '/api/tts'
+      preLoaderRoute: typeof ApiTtsRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/_authenticated/story/$id': {
       id: '/_authenticated/story/$id'
@@ -240,6 +343,62 @@ declare module '@tanstack/react-router' {
       fullPath: '/story/$id'
       preLoaderRoute: typeof AuthenticatedStoryIdRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/api/public/account': {
+      id: '/api/public/account'
+      path: '/api/public/account'
+      fullPath: '/api/public/account'
+      preLoaderRoute: typeof ApiPublicAccountRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/children': {
+      id: '/api/public/children'
+      path: '/api/public/children'
+      fullPath: '/api/public/children'
+      preLoaderRoute: typeof ApiPublicChildrenRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/stories': {
+      id: '/api/public/stories'
+      path: '/api/public/stories'
+      fullPath: '/api/public/stories'
+      preLoaderRoute: typeof ApiPublicStoriesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/version': {
+      id: '/api/public/version'
+      path: '/api/public/version'
+      fullPath: '/api/public/version'
+      preLoaderRoute: typeof ApiPublicVersionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/children/$id': {
+      id: '/api/public/children/$id'
+      path: '/$id'
+      fullPath: '/api/public/children/$id'
+      preLoaderRoute: typeof ApiPublicChildrenIdRouteImport
+      parentRoute: typeof ApiPublicChildrenRoute
+    }
+    '/api/public/stories/$id': {
+      id: '/api/public/stories/$id'
+      path: '/$id'
+      fullPath: '/api/public/stories/$id'
+      preLoaderRoute: typeof ApiPublicStoriesIdRouteImport
+      parentRoute: typeof ApiPublicStoriesRoute
+    }
+    '/api/public/story-cover/$id': {
+      id: '/api/public/story-cover/$id'
+      path: '/api/public/story-cover/$id'
+      fullPath: '/api/public/story-cover/$id'
+      preLoaderRoute: typeof ApiPublicStoryCoverIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/story-narration/$id': {
+      id: '/api/public/story-narration/$id'
+      path: '/api/public/story-narration/$id'
+      fullPath: '/api/public/story-narration/$id'
+      preLoaderRoute: typeof ApiPublicStoryNarrationIdRouteImport
+      parentRoute: typeof rootRouteImport
     }
   }
 }
@@ -265,13 +424,51 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
 const AuthenticatedRouteRouteWithChildren =
   AuthenticatedRouteRoute._addFileChildren(AuthenticatedRouteRouteChildren)
 
+interface ApiPublicChildrenRouteChildren {
+  ApiPublicChildrenIdRoute: typeof ApiPublicChildrenIdRoute
+}
+
+const ApiPublicChildrenRouteChildren: ApiPublicChildrenRouteChildren = {
+  ApiPublicChildrenIdRoute: ApiPublicChildrenIdRoute,
+}
+
+const ApiPublicChildrenRouteWithChildren =
+  ApiPublicChildrenRoute._addFileChildren(ApiPublicChildrenRouteChildren)
+
+interface ApiPublicStoriesRouteChildren {
+  ApiPublicStoriesIdRoute: typeof ApiPublicStoriesIdRoute
+}
+
+const ApiPublicStoriesRouteChildren: ApiPublicStoriesRouteChildren = {
+  ApiPublicStoriesIdRoute: ApiPublicStoriesIdRoute,
+}
+
+const ApiPublicStoriesRouteWithChildren =
+  ApiPublicStoriesRoute._addFileChildren(ApiPublicStoriesRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
   AuthRoute: AuthRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   ApiTtsRoute: ApiTtsRoute,
+  ApiPublicAccountRoute: ApiPublicAccountRoute,
+  ApiPublicChildrenRoute: ApiPublicChildrenRouteWithChildren,
+  ApiPublicStoriesRoute: ApiPublicStoriesRouteWithChildren,
+  ApiPublicVersionRoute: ApiPublicVersionRoute,
+  ApiPublicStoryCoverIdRoute: ApiPublicStoryCoverIdRoute,
+  ApiPublicStoryNarrationIdRoute: ApiPublicStoryNarrationIdRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
+
+import type { getRouter } from './router.tsx'
+import type { startInstance } from './start.ts'
+declare module '@tanstack/react-start' {
+  interface Register {
+    ssr: true
+    router: Awaited<ReturnType<typeof getRouter>>
+    config: Awaited<ReturnType<typeof startInstance.getOptions>>
+  }
+}
