@@ -38,7 +38,8 @@
       ]
     ],
     "android": {
-      "package": "app.storylandadventures.v7bpsx"
+      "package": "app.storylandadventures.v7bpsx",
+      "versionCode": 2
     }
   }
 }
