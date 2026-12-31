@@ -45,8 +45,17 @@ export default function Family() {
         label={account?.premium ? "ToriKids Premium" : "ToriKids Free"}
         detail="See your plan"
         onPress={() => router.push(account?.premium ? "/manage-plan" : "/plan")}
-        last
+        last={!account?.owner}
       />
+      {account?.owner ? (
+        <Row
+          icon="key"
+          label="Owner tools"
+          detail="Give or remove full access"
+          onPress={() => router.push("/owner")}
+          last
+        />
+      ) : null}
 
       <View className="mt-group gap-item">
         <PrimaryButton quiet label="Sign out" busy={leaving} onPress={leave} />

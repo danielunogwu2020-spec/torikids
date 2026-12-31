@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { canAddChild, canCreateStory, monthStart, planFor } from "@/lib/plan-limits";
+import { accessRecord, canAddChild, canCreateStory, monthStart, planFor } from "@/lib/plan-limits";
 
 const now = new Date("2026-12-29T10:00:00Z");
 
@@ -31,5 +31,16 @@ describe("plan rules", () => {
     expect(planFor({ plan: "premium", status: "active", current_period_end: "2027-01-10T00:00:00Z" }, now)).toBe("premium");
     expect(planFor({ plan: "premium", status: "active", current_period_end: "2026-12-01T00:00:00Z" }, now)).toBe("free");
     expect(planFor({ plan: "premium", status: "canceled", current_period_end: "2027-01-10T00:00:00Z" }, now)).toBe("free");
+  });
+});
+
+describe("owner-granted access", () => {
+  it("granting gives premium with no end date", () => {
+    expect(planFor(accessRecord(true), now)).toBe("premium");
+    expect(accessRecord(true).current_period_end).toBeNull();
+  });
+
+  it("removing puts the account back on free", () => {
+    expect(planFor(accessRecord(false), now)).toBe("free");
   });
 });

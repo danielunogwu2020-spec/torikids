@@ -39,6 +39,16 @@ export const Account = z.object({
   storyLimit: z.number(),
   // True when the story limit resets every calendar month (premium); false when it is a total (free).
   storyLimitMonthly: z.boolean(),
+  // True for the app's owners, who can give or remove full access for any account.
+  owner: z.boolean(),
+});
+
+/** One parent account as the owner sees it on the access screen. */
+export const AccessAccount = z.object({
+  id: z.uuid(),
+  email: z.string().nullable(),
+  name: z.string().nullable(),
+  fullAccess: z.boolean(),
 });
 
 interface ChildRow {

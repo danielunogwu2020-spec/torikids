@@ -35,3 +35,13 @@ export function canCreateStory(plan: PlanName, storiesUsed: number): boolean {
 export function monthStart(now: Date): Date {
   return new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), 1));
 }
+
+/** What an owner's one tap stores: full access with no end date, or back to the free tier. */
+export function accessRecord(fullAccess: boolean) {
+  return {
+    plan: fullAccess ? "premium" : "free",
+    status: "active",
+    billing_interval: null,
+    current_period_end: null,
+  } as const;
+}

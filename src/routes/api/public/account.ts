@@ -17,6 +17,7 @@ export const Route = createFileRoute("/api/public/account")({
           const state = await loadPlanState(supabase, userId);
           const limits = PLAN_LIMITS[state.plan];
           const { data } = await supabase.from("profiles").select("email").eq("id", userId).maybeSingle();
+          const { data: owner } = await supabase.rpc("has_role", { _user_id: userId, _role: "admin" });
           return {
             email: data?.email ?? null,
             premium: state.plan === "premium",
@@ -27,6 +28,7 @@ export const Route = createFileRoute("/api/public/account")({
             storiesUsed: state.storiesUsed,
             storyLimit: limits.stories,
             storyLimitMonthly: limits.storiesPerMonth,
+            owner: owner === true,
           };
         },
       }),

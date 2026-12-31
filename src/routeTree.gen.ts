@@ -22,6 +22,7 @@ import { Route as ApiTtsRouteImport } from './routes/api/tts'
 import { Route as AuthenticatedStoryIdRouteImport } from './routes/_authenticated/story.$id'
 import { Route as ApiPublicAccountRouteImport } from './routes/api/public/account'
 import { Route as ApiPublicChildrenRouteImport } from './routes/api/public/children'
+import { Route as ApiPublicOwnerAccessRouteImport } from './routes/api/public/owner-access'
 import { Route as ApiPublicStoriesRouteImport } from './routes/api/public/stories'
 import { Route as ApiPublicVersionRouteImport } from './routes/api/public/version'
 import { Route as ApiPublicChildrenIdRouteImport } from './routes/api/public/children.$id'
@@ -93,6 +94,11 @@ const ApiPublicChildrenRoute = ApiPublicChildrenRouteImport.update({
   path: '/api/public/children',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicOwnerAccessRoute = ApiPublicOwnerAccessRouteImport.update({
+  id: '/api/public/owner-access',
+  path: '/api/public/owner-access',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicStoriesRoute = ApiPublicStoriesRouteImport.update({
   id: '/api/public/stories',
   path: '/api/public/stories',
@@ -138,6 +144,7 @@ export interface FileRoutesByFullPath {
   '/story/$id': typeof AuthenticatedStoryIdRoute
   '/api/public/account': typeof ApiPublicAccountRoute
   '/api/public/children': typeof ApiPublicChildrenRouteWithChildren
+  '/api/public/owner-access': typeof ApiPublicOwnerAccessRoute
   '/api/public/stories': typeof ApiPublicStoriesRouteWithChildren
   '/api/public/version': typeof ApiPublicVersionRoute
   '/api/public/children/$id': typeof ApiPublicChildrenIdRoute
@@ -158,6 +165,7 @@ export interface FileRoutesByTo {
   '/story/$id': typeof AuthenticatedStoryIdRoute
   '/api/public/account': typeof ApiPublicAccountRoute
   '/api/public/children': typeof ApiPublicChildrenRouteWithChildren
+  '/api/public/owner-access': typeof ApiPublicOwnerAccessRoute
   '/api/public/stories': typeof ApiPublicStoriesRouteWithChildren
   '/api/public/version': typeof ApiPublicVersionRoute
   '/api/public/children/$id': typeof ApiPublicChildrenIdRoute
@@ -180,6 +188,7 @@ export interface FileRoutesById {
   '/_authenticated/story/$id': typeof AuthenticatedStoryIdRoute
   '/api/public/account': typeof ApiPublicAccountRoute
   '/api/public/children': typeof ApiPublicChildrenRouteWithChildren
+  '/api/public/owner-access': typeof ApiPublicOwnerAccessRoute
   '/api/public/stories': typeof ApiPublicStoriesRouteWithChildren
   '/api/public/version': typeof ApiPublicVersionRoute
   '/api/public/children/$id': typeof ApiPublicChildrenIdRoute
@@ -202,6 +211,7 @@ export interface FileRouteTypes {
     | '/story/$id'
     | '/api/public/account'
     | '/api/public/children'
+    | '/api/public/owner-access'
     | '/api/public/stories'
     | '/api/public/version'
     | '/api/public/children/$id'
@@ -222,6 +232,7 @@ export interface FileRouteTypes {
     | '/story/$id'
     | '/api/public/account'
     | '/api/public/children'
+    | '/api/public/owner-access'
     | '/api/public/stories'
     | '/api/public/version'
     | '/api/public/children/$id'
@@ -243,6 +254,7 @@ export interface FileRouteTypes {
     | '/_authenticated/story/$id'
     | '/api/public/account'
     | '/api/public/children'
+    | '/api/public/owner-access'
     | '/api/public/stories'
     | '/api/public/version'
     | '/api/public/children/$id'
@@ -259,6 +271,7 @@ export interface RootRouteChildren {
   ApiTtsRoute: typeof ApiTtsRoute
   ApiPublicAccountRoute: typeof ApiPublicAccountRoute
   ApiPublicChildrenRoute: typeof ApiPublicChildrenRouteWithChildren
+  ApiPublicOwnerAccessRoute: typeof ApiPublicOwnerAccessRoute
   ApiPublicStoriesRoute: typeof ApiPublicStoriesRouteWithChildren
   ApiPublicVersionRoute: typeof ApiPublicVersionRoute
   ApiPublicStoryCoverIdRoute: typeof ApiPublicStoryCoverIdRoute
@@ -358,6 +371,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicChildrenRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/owner-access': {
+      id: '/api/public/owner-access'
+      path: '/api/public/owner-access'
+      fullPath: '/api/public/owner-access'
+      preLoaderRoute: typeof ApiPublicOwnerAccessRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/stories': {
       id: '/api/public/stories'
       path: '/api/public/stories'
@@ -454,6 +474,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiTtsRoute: ApiTtsRoute,
   ApiPublicAccountRoute: ApiPublicAccountRoute,
   ApiPublicChildrenRoute: ApiPublicChildrenRouteWithChildren,
+  ApiPublicOwnerAccessRoute: ApiPublicOwnerAccessRoute,
   ApiPublicStoriesRoute: ApiPublicStoriesRouteWithChildren,
   ApiPublicVersionRoute: ApiPublicVersionRoute,
   ApiPublicStoryCoverIdRoute: ApiPublicStoryCoverIdRoute,

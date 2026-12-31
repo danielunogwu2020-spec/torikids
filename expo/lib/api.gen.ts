@@ -84,6 +84,7 @@ export interface GetAccountOutput {
   storiesUsed: number;
   storyLimit: number;
   storyLimitMonthly: boolean;
+  owner: boolean;
 }
 /** The signed-in parent's plan and how much of it is used. */
 export function getAccount(): Promise<GetAccountOutput> {
@@ -129,6 +130,22 @@ export function getStoryCover(input: GetStoryCoverInput): Promise<GetStoryCoverO
   return api.get<GetStoryCoverOutput>(`/api/public/story-cover/${encodeURIComponent(String(id))}` + "?input=" + encodeURIComponent(JSON.stringify(rest)));
 }
 
+export interface ListAccessAccountsInput {
+  search?: string;
+}
+export interface ListAccessAccountsOutput {
+  accounts: {
+    id: string;
+    email: string | null;
+    name: string | null;
+    fullAccess: boolean;
+  }[];
+}
+/** Owner only: parent accounts, newest first, with whether each has full access. */
+export function listAccessAccounts(input: ListAccessAccountsInput = {}): Promise<ListAccessAccountsOutput> {
+  return api.get<ListAccessAccountsOutput>(`/api/public/owner-access` + "?input=" + encodeURIComponent(JSON.stringify(input)));
+}
+
 export interface ListChildrenOutput {
   children: {
     id: string;
@@ -172,4 +189,17 @@ export interface NarrateStoryPageOutput {
 export function narrateStoryPage(input: NarrateStoryPageInput): Promise<NarrateStoryPageOutput> {
   const { id, ...rest } = input;
   return api.post<NarrateStoryPageOutput>(`/api/public/story-narration/${encodeURIComponent(String(id))}`, rest);
+}
+
+export interface SetAccountAccessInput {
+  accountId: string;
+  fullAccess: boolean;
+}
+export interface SetAccountAccessOutput {
+  id: string;
+  fullAccess: boolean;
+}
+/** Owner only: gives an account full access, or puts it back on the free tier. */
+export function setAccountAccess(input: SetAccountAccessInput): Promise<SetAccountAccessOutput> {
+  return api.post<SetAccountAccessOutput>(`/api/public/owner-access`, input);
 }
