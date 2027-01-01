@@ -7,7 +7,8 @@ import { useActiveChild } from "@/hooks/useActiveChild";
 import { Fireflies } from "@/components/Fireflies";
 import { Logo } from "@/components/Logo";
 import { BottomNav } from "@/components/BottomNav";
-import { Plus, Trash2, Check, LogOut } from "lucide-react";
+import { Plus, Trash2, Check, LogOut, Star, KeyRound, ChevronRight } from "lucide-react";
+import { getMyAccess } from "@/lib/owner.functions";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 
@@ -30,6 +31,8 @@ function FamilyPage() {
   const [gateAnswer, setGateAnswer] = useState("");
 
   const childrenQ = useQuery({ queryKey: ["children"], queryFn: () => fetchChildren() });
+  const fetchAccess = useServerFn(getMyAccess);
+  const accessQ = useQuery({ queryKey: ["my-access"], queryFn: () => fetchAccess() });
 
   const createM = useMutation({
     mutationFn: () => doCreate({ data: { name, age, interests: [] } }),
@@ -188,6 +191,33 @@ function FamilyPage() {
         </div>
           </>
         )}
+
+        <div className="mt-6 space-y-3">
+          <Link
+            to="/premium"
+            className="flex items-center gap-3 rounded-2xl border border-border bg-card/60 p-4 transition-colors hover:border-primary"
+          >
+            <Star className="h-5 w-5 shrink-0 text-primary" />
+            <span className="min-w-0 flex-1">
+              <span className="block font-semibold">{accessQ.data?.premium ? "ToriKids Premium" : "ToriKids Free"}</span>
+              <span className="block text-xs text-muted-foreground">See your plan</span>
+            </span>
+            <ChevronRight className="h-4 w-4 shrink-0 text-muted-foreground" />
+          </Link>
+          {accessQ.data?.owner ? (
+            <Link
+              to="/owner"
+              className="flex items-center gap-3 rounded-2xl border border-border bg-card/60 p-4 transition-colors hover:border-primary"
+            >
+              <KeyRound className="h-5 w-5 shrink-0 text-primary" />
+              <span className="min-w-0 flex-1">
+                <span className="block font-semibold">Owner tools</span>
+                <span className="block text-xs text-muted-foreground">Give or remove full access</span>
+              </span>
+              <ChevronRight className="h-4 w-4 shrink-0 text-muted-foreground" />
+            </Link>
+          ) : null}
+        </div>
 
         <div className="mt-6 text-center">
           <Link to="/home" className="text-xs text-primary hover:underline">

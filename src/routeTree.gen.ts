@@ -18,6 +18,8 @@ import { Route as AuthenticatedFamilyRouteImport } from './routes/_authenticated
 import { Route as AuthenticatedHomeRouteImport } from './routes/_authenticated/home'
 import { Route as AuthenticatedLibraryRouteImport } from './routes/_authenticated/library'
 import { Route as AuthenticatedOnboardingRouteImport } from './routes/_authenticated/onboarding'
+import { Route as AuthenticatedOwnerRouteImport } from './routes/_authenticated/owner'
+import { Route as AuthenticatedPremiumRouteImport } from './routes/_authenticated/premium'
 import { Route as ApiTtsRouteImport } from './routes/api/tts'
 import { Route as AuthenticatedStoryIdRouteImport } from './routes/_authenticated/story.$id'
 import { Route as ApiPublicAccountRouteImport } from './routes/api/public/account'
@@ -72,6 +74,16 @@ const AuthenticatedLibraryRoute = AuthenticatedLibraryRouteImport.update({
 const AuthenticatedOnboardingRoute = AuthenticatedOnboardingRouteImport.update({
   id: '/onboarding',
   path: '/onboarding',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedOwnerRoute = AuthenticatedOwnerRouteImport.update({
+  id: '/owner',
+  path: '/owner',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedPremiumRoute = AuthenticatedPremiumRouteImport.update({
+  id: '/premium',
+  path: '/premium',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
 const ApiTtsRoute = ApiTtsRouteImport.update({
@@ -140,6 +152,8 @@ export interface FileRoutesByFullPath {
   '/home': typeof AuthenticatedHomeRoute
   '/library': typeof AuthenticatedLibraryRoute
   '/onboarding': typeof AuthenticatedOnboardingRoute
+  '/owner': typeof AuthenticatedOwnerRoute
+  '/premium': typeof AuthenticatedPremiumRoute
   '/api/tts': typeof ApiTtsRoute
   '/story/$id': typeof AuthenticatedStoryIdRoute
   '/api/public/account': typeof ApiPublicAccountRoute
@@ -161,6 +175,8 @@ export interface FileRoutesByTo {
   '/home': typeof AuthenticatedHomeRoute
   '/library': typeof AuthenticatedLibraryRoute
   '/onboarding': typeof AuthenticatedOnboardingRoute
+  '/owner': typeof AuthenticatedOwnerRoute
+  '/premium': typeof AuthenticatedPremiumRoute
   '/api/tts': typeof ApiTtsRoute
   '/story/$id': typeof AuthenticatedStoryIdRoute
   '/api/public/account': typeof ApiPublicAccountRoute
@@ -184,6 +200,8 @@ export interface FileRoutesById {
   '/_authenticated/home': typeof AuthenticatedHomeRoute
   '/_authenticated/library': typeof AuthenticatedLibraryRoute
   '/_authenticated/onboarding': typeof AuthenticatedOnboardingRoute
+  '/_authenticated/owner': typeof AuthenticatedOwnerRoute
+  '/_authenticated/premium': typeof AuthenticatedPremiumRoute
   '/api/tts': typeof ApiTtsRoute
   '/_authenticated/story/$id': typeof AuthenticatedStoryIdRoute
   '/api/public/account': typeof ApiPublicAccountRoute
@@ -207,6 +225,8 @@ export interface FileRouteTypes {
     | '/home'
     | '/library'
     | '/onboarding'
+    | '/owner'
+    | '/premium'
     | '/api/tts'
     | '/story/$id'
     | '/api/public/account'
@@ -228,6 +248,8 @@ export interface FileRouteTypes {
     | '/home'
     | '/library'
     | '/onboarding'
+    | '/owner'
+    | '/premium'
     | '/api/tts'
     | '/story/$id'
     | '/api/public/account'
@@ -250,6 +272,8 @@ export interface FileRouteTypes {
     | '/_authenticated/home'
     | '/_authenticated/library'
     | '/_authenticated/onboarding'
+    | '/_authenticated/owner'
+    | '/_authenticated/premium'
     | '/api/tts'
     | '/_authenticated/story/$id'
     | '/api/public/account'
@@ -343,6 +367,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedOnboardingRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/owner': {
+      id: '/_authenticated/owner'
+      path: '/owner'
+      fullPath: '/owner'
+      preLoaderRoute: typeof AuthenticatedOwnerRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/premium': {
+      id: '/_authenticated/premium'
+      path: '/premium'
+      fullPath: '/premium'
+      preLoaderRoute: typeof AuthenticatedPremiumRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/api/tts': {
       id: '/api/tts'
       path: '/api/tts'
@@ -429,6 +467,8 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedHomeRoute: typeof AuthenticatedHomeRoute
   AuthenticatedLibraryRoute: typeof AuthenticatedLibraryRoute
   AuthenticatedOnboardingRoute: typeof AuthenticatedOnboardingRoute
+  AuthenticatedOwnerRoute: typeof AuthenticatedOwnerRoute
+  AuthenticatedPremiumRoute: typeof AuthenticatedPremiumRoute
   AuthenticatedStoryIdRoute: typeof AuthenticatedStoryIdRoute
 }
 
@@ -438,6 +478,8 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedHomeRoute: AuthenticatedHomeRoute,
   AuthenticatedLibraryRoute: AuthenticatedLibraryRoute,
   AuthenticatedOnboardingRoute: AuthenticatedOnboardingRoute,
+  AuthenticatedOwnerRoute: AuthenticatedOwnerRoute,
+  AuthenticatedPremiumRoute: AuthenticatedPremiumRoute,
   AuthenticatedStoryIdRoute: AuthenticatedStoryIdRoute,
 }
 
