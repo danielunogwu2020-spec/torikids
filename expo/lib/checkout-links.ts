@@ -29,3 +29,11 @@ export const MANAGE_PLAN_URL: string = "REPLACE_WITH_MANAGE_PLAN_LINK";
 export function isLinkSet(url: string): boolean {
   return /^https:\/\//.test(url);
 }
+
+// Shown on the Premium page when a plan has no checkout link of its own: how a parent pays today.
+export const PAY_HELP = {
+  contactName: "Daniel",
+  phoneLabel: "+234 07030073782",
+  phoneUrl: "tel:+2347030073782",
+  payUrl: "https://selar.com/109815s817",
+} as const;

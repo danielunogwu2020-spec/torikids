@@ -8,7 +8,7 @@ import { PrimaryButton, Screen } from "@/components/tk";
 import { Text } from "@/components/ui/Text";
 import { useToast } from "@/components/ui/Toast";
 import { refreshAppData, useAppData } from "@/lib/app-data";
-import { isLinkSet, PLANS, type PlanChoice } from "@/lib/checkout-links";
+import { isLinkSet, PAY_HELP, PLANS, type PlanChoice } from "@/lib/checkout-links";
 import { symbolProps } from "@/lib/symbols";
 import { useThemeColors } from "@/lib/theme";
 import { cn } from "@/lib/utils";
@@ -40,17 +40,17 @@ const latestPremium = () => premiumNow;
 
 export default function Paywall() {
   const router = useRouter();
-  const toast = useToast();
   const c = useThemeColors();
   const { account } = useAppData();
   premiumNow = account?.premium ?? false;
   const [choice, setChoice] = useState<PlanChoice>("annual");
   const { restore, restoring } = useRestorePurchase();
+  const [payHelp, setPayHelp] = useState(false);
   const usedUp = account ? !account.premium && account.storiesUsed >= account.storyLimit : false;
 
   const checkout = () => {
     const url = PLANS[choice].checkoutUrl;
-    if (!isLinkSet(url)) return toast.show({ message: "Checkout isn't connected yet. Nothing was charged." });
+    if (!isLinkSet(url)) return setPayHelp(true);
     void Linking.openURL(url);
   };
 
@@ -68,6 +68,29 @@ export default function Paywall() {
     <Screen
       footer={
         <View className="gap-stack">
+          {payHelp ? (
+            <View accessibilityLiveRegion="polite" className="gap-stack rounded-card border border-border bg-card px-inset py-item">
+              <Text className="font-bodybold">
+                Contact {PAY_HELP.contactName} on {PAY_HELP.phoneLabel}. Or pay using this link {PAY_HELP.payUrl}
+              </Text>
+              <View className="flex-row gap-item">
+                <Pressable
+                  accessibilityRole="button"
+                  onPress={() => void Linking.openURL(PAY_HELP.phoneUrl)}
+                  className="min-h-[44px] flex-1 items-center justify-center rounded-card bg-secondary px-item active:opacity-80"
+                >
+                  <Text className="font-bodybold">Call {PAY_HELP.contactName}</Text>
+                </Pressable>
+                <Pressable
+                  accessibilityRole="link"
+                  onPress={() => void Linking.openURL(PAY_HELP.payUrl)}
+                  className="min-h-[44px] flex-1 items-center justify-center rounded-card bg-secondary px-item active:opacity-80"
+                >
+                  <Text className="font-bodybold">Open pay link</Text>
+                </Pressable>
+              </View>
+            </View>
+          ) : null}
           <PrimaryButton label={`Continue with ${PLANS[choice].label}`} onPress={checkout} />
           <PrimaryButton quiet label="Restore purchase" busy={restoring} onPress={restore} />
         </View>
