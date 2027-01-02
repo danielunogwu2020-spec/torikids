@@ -25,12 +25,14 @@ import { Route as AuthenticatedStoryIdRouteImport } from './routes/_authenticate
 import { Route as ApiPublicAccountRouteImport } from './routes/api/public/account'
 import { Route as ApiPublicChildrenRouteImport } from './routes/api/public/children'
 import { Route as ApiPublicOwnerAccessRouteImport } from './routes/api/public/owner-access'
+import { Route as ApiPublicProgressRouteImport } from './routes/api/public/progress'
 import { Route as ApiPublicStoriesRouteImport } from './routes/api/public/stories'
 import { Route as ApiPublicVersionRouteImport } from './routes/api/public/version'
 import { Route as ApiPublicChildrenIdRouteImport } from './routes/api/public/children.$id'
 import { Route as ApiPublicStoriesIdRouteImport } from './routes/api/public/stories.$id'
 import { Route as ApiPublicStoryCoverIdRouteImport } from './routes/api/public/story-cover.$id'
 import { Route as ApiPublicStoryNarrationIdRouteImport } from './routes/api/public/story-narration.$id'
+import { Route as ApiPublicStoryQuizIdRouteImport } from './routes/api/public/story-quiz.$id'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -111,6 +113,11 @@ const ApiPublicOwnerAccessRoute = ApiPublicOwnerAccessRouteImport.update({
   path: '/api/public/owner-access',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicProgressRoute = ApiPublicProgressRouteImport.update({
+  id: '/api/public/progress',
+  path: '/api/public/progress',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicStoriesRoute = ApiPublicStoriesRouteImport.update({
   id: '/api/public/stories',
   path: '/api/public/stories',
@@ -142,6 +149,11 @@ const ApiPublicStoryNarrationIdRoute =
     path: '/api/public/story-narration/$id',
     getParentRoute: () => rootRouteImport,
   } as any)
+const ApiPublicStoryQuizIdRoute = ApiPublicStoryQuizIdRouteImport.update({
+  id: '/api/public/story-quiz/$id',
+  path: '/api/public/story-quiz/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -159,12 +171,14 @@ export interface FileRoutesByFullPath {
   '/api/public/account': typeof ApiPublicAccountRoute
   '/api/public/children': typeof ApiPublicChildrenRouteWithChildren
   '/api/public/owner-access': typeof ApiPublicOwnerAccessRoute
+  '/api/public/progress': typeof ApiPublicProgressRoute
   '/api/public/stories': typeof ApiPublicStoriesRouteWithChildren
   '/api/public/version': typeof ApiPublicVersionRoute
   '/api/public/children/$id': typeof ApiPublicChildrenIdRoute
   '/api/public/stories/$id': typeof ApiPublicStoriesIdRoute
   '/api/public/story-cover/$id': typeof ApiPublicStoryCoverIdRoute
   '/api/public/story-narration/$id': typeof ApiPublicStoryNarrationIdRoute
+  '/api/public/story-quiz/$id': typeof ApiPublicStoryQuizIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -182,12 +196,14 @@ export interface FileRoutesByTo {
   '/api/public/account': typeof ApiPublicAccountRoute
   '/api/public/children': typeof ApiPublicChildrenRouteWithChildren
   '/api/public/owner-access': typeof ApiPublicOwnerAccessRoute
+  '/api/public/progress': typeof ApiPublicProgressRoute
   '/api/public/stories': typeof ApiPublicStoriesRouteWithChildren
   '/api/public/version': typeof ApiPublicVersionRoute
   '/api/public/children/$id': typeof ApiPublicChildrenIdRoute
   '/api/public/stories/$id': typeof ApiPublicStoriesIdRoute
   '/api/public/story-cover/$id': typeof ApiPublicStoryCoverIdRoute
   '/api/public/story-narration/$id': typeof ApiPublicStoryNarrationIdRoute
+  '/api/public/story-quiz/$id': typeof ApiPublicStoryQuizIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -207,12 +223,14 @@ export interface FileRoutesById {
   '/api/public/account': typeof ApiPublicAccountRoute
   '/api/public/children': typeof ApiPublicChildrenRouteWithChildren
   '/api/public/owner-access': typeof ApiPublicOwnerAccessRoute
+  '/api/public/progress': typeof ApiPublicProgressRoute
   '/api/public/stories': typeof ApiPublicStoriesRouteWithChildren
   '/api/public/version': typeof ApiPublicVersionRoute
   '/api/public/children/$id': typeof ApiPublicChildrenIdRoute
   '/api/public/stories/$id': typeof ApiPublicStoriesIdRoute
   '/api/public/story-cover/$id': typeof ApiPublicStoryCoverIdRoute
   '/api/public/story-narration/$id': typeof ApiPublicStoryNarrationIdRoute
+  '/api/public/story-quiz/$id': typeof ApiPublicStoryQuizIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -232,12 +250,14 @@ export interface FileRouteTypes {
     | '/api/public/account'
     | '/api/public/children'
     | '/api/public/owner-access'
+    | '/api/public/progress'
     | '/api/public/stories'
     | '/api/public/version'
     | '/api/public/children/$id'
     | '/api/public/stories/$id'
     | '/api/public/story-cover/$id'
     | '/api/public/story-narration/$id'
+    | '/api/public/story-quiz/$id'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -255,12 +275,14 @@ export interface FileRouteTypes {
     | '/api/public/account'
     | '/api/public/children'
     | '/api/public/owner-access'
+    | '/api/public/progress'
     | '/api/public/stories'
     | '/api/public/version'
     | '/api/public/children/$id'
     | '/api/public/stories/$id'
     | '/api/public/story-cover/$id'
     | '/api/public/story-narration/$id'
+    | '/api/public/story-quiz/$id'
   id:
     | '__root__'
     | '/'
@@ -279,12 +301,14 @@ export interface FileRouteTypes {
     | '/api/public/account'
     | '/api/public/children'
     | '/api/public/owner-access'
+    | '/api/public/progress'
     | '/api/public/stories'
     | '/api/public/version'
     | '/api/public/children/$id'
     | '/api/public/stories/$id'
     | '/api/public/story-cover/$id'
     | '/api/public/story-narration/$id'
+    | '/api/public/story-quiz/$id'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -296,10 +320,12 @@ export interface RootRouteChildren {
   ApiPublicAccountRoute: typeof ApiPublicAccountRoute
   ApiPublicChildrenRoute: typeof ApiPublicChildrenRouteWithChildren
   ApiPublicOwnerAccessRoute: typeof ApiPublicOwnerAccessRoute
+  ApiPublicProgressRoute: typeof ApiPublicProgressRoute
   ApiPublicStoriesRoute: typeof ApiPublicStoriesRouteWithChildren
   ApiPublicVersionRoute: typeof ApiPublicVersionRoute
   ApiPublicStoryCoverIdRoute: typeof ApiPublicStoryCoverIdRoute
   ApiPublicStoryNarrationIdRoute: typeof ApiPublicStoryNarrationIdRoute
+  ApiPublicStoryQuizIdRoute: typeof ApiPublicStoryQuizIdRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -416,6 +442,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicOwnerAccessRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/progress': {
+      id: '/api/public/progress'
+      path: '/api/public/progress'
+      fullPath: '/api/public/progress'
+      preLoaderRoute: typeof ApiPublicProgressRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/stories': {
       id: '/api/public/stories'
       path: '/api/public/stories'
@@ -456,6 +489,13 @@ declare module '@tanstack/react-router' {
       path: '/api/public/story-narration/$id'
       fullPath: '/api/public/story-narration/$id'
       preLoaderRoute: typeof ApiPublicStoryNarrationIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/story-quiz/$id': {
+      id: '/api/public/story-quiz/$id'
+      path: '/api/public/story-quiz/$id'
+      fullPath: '/api/public/story-quiz/$id'
+      preLoaderRoute: typeof ApiPublicStoryQuizIdRouteImport
       parentRoute: typeof rootRouteImport
     }
   }
@@ -517,10 +557,12 @@ const rootRouteChildren: RootRouteChildren = {
   ApiPublicAccountRoute: ApiPublicAccountRoute,
   ApiPublicChildrenRoute: ApiPublicChildrenRouteWithChildren,
   ApiPublicOwnerAccessRoute: ApiPublicOwnerAccessRoute,
+  ApiPublicProgressRoute: ApiPublicProgressRoute,
   ApiPublicStoriesRoute: ApiPublicStoriesRouteWithChildren,
   ApiPublicVersionRoute: ApiPublicVersionRoute,
   ApiPublicStoryCoverIdRoute: ApiPublicStoryCoverIdRoute,
   ApiPublicStoryNarrationIdRoute: ApiPublicStoryNarrationIdRoute,
+  ApiPublicStoryQuizIdRoute: ApiPublicStoryQuizIdRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

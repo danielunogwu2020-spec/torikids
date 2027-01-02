@@ -110,3 +110,31 @@ export const toStory = (row: StoryRow) => ({
     ? row.discussion_questions.filter((q): q is string => typeof q === "string")
     : [],
 });
+
+/** One gentle after-story question. */
+export const QuizQuestion = z.object({
+  question: z.string(),
+  options: z.array(z.string()),
+  // Position of the answer the story gives.
+  answer: z.number(),
+  // A kind reminder that starts with "The story said".
+  storySaid: z.string(),
+});
+
+export const StoryCompletion = z.object({
+  total: z.number(),
+  correct: z.number(),
+  storiesRead: z.number(),
+  // Name of the growth badge this story earned, when it earned one.
+  newBadge: z.string().nullable(),
+});
+
+export const ChildProgress = z.object({
+  childId: z.uuid(),
+  name: z.string(),
+  age: z.number(),
+  storiesRead: z.number(),
+  questionsAnswered: z.number(),
+  questionsCorrect: z.number(),
+  badges: z.array(z.object({ key: z.string(), name: z.string(), storiesNeeded: z.number(), earned: z.boolean() })),
+});

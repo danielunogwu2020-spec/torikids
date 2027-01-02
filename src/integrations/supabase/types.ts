@@ -73,6 +73,52 @@ export type Database = {
         }
         Relationships: []
       }
+      reading_progress: {
+        Row: {
+          child_id: string
+          completed_at: string
+          id: string
+          parent_id: string
+          questions_correct: number
+          questions_total: number
+          story_id: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          child_id: string
+          completed_at?: string
+          id?: string
+          parent_id?: string
+          questions_correct?: number
+          questions_total?: number
+          story_id?: string | null
+        }
+        Update: {
+          child_id?: string
+          completed_at?: string
+          id?: string
+          parent_id?: string
+          questions_correct?: number
+          questions_total?: number
+          story_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "reading_progress_child_id_fkey"
+            columns: ["child_id"]
+            isOneToOne: false
+            referencedRelation: "children"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "reading_progress_story_id_fkey"
+            columns: ["story_id"]
+            isOneToOne: false
+            referencedRelation: "stories"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       stories: {
         Row: {
           activities: NonNullable<Json>
@@ -93,6 +139,7 @@ export type Database = {
           narrator: string
           pages: NonNullable<Json>
           parent_id: string
+          quiz: NonNullable<Json>
           scene_urls: NonNullable<Json>
           setting: string
           status: Database["public"]["Enums"]["story_status"]
@@ -119,6 +166,7 @@ export type Database = {
           narrator: string
           pages?: NonNullable<Json>
           parent_id: string
+          quiz?: NonNullable<Json>
           scene_urls?: NonNullable<Json>
           setting: string
           status?: Database["public"]["Enums"]["story_status"]
@@ -144,6 +192,7 @@ export type Database = {
           narrator?: string
           pages?: NonNullable<Json>
           parent_id?: string
+          quiz?: NonNullable<Json>
           scene_urls?: NonNullable<Json>
           setting?: string
           status?: Database["public"]["Enums"]["story_status"]
@@ -212,7 +261,25 @@ export type Database = {
       }
     }
     Views: {
-      [_ in never]: never
+      child_progress: {
+        Row: {
+          child_id: string | null
+          parent_id: string | null
+          questions_answered: number | null
+          questions_correct: number | null
+          stories_read: number | null
+        }
+        ComputedFields: never
+        Relationships: [
+          {
+            foreignKeyName: "reading_progress_child_id_fkey"
+            columns: ["child_id"]
+            isOneToOne: false
+            referencedRelation: "children"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
     }
     Functions: {
       has_role: {

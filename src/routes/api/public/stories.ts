@@ -98,6 +98,7 @@ export const Route = createFileRoute("/api/public/stories")({
                 activities: [],
                 discussion_questions: JSON.parse(JSON.stringify(story.discussion_questions ?? [])),
                 ambient_kind: story.ambient_kind ?? null,
+                quiz: JSON.parse(JSON.stringify(story.quiz)),
                 status: "ready",
               })
               .eq("id", row.id)

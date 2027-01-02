@@ -1,3 +1,6 @@
+import { normalizeQuiz, type QuizQuestion } from "./growth";
+import { QUIZ_RULES } from "./quiz.server";
+
 interface StoryPage {
   text: string;
   scene: string;
@@ -10,6 +13,7 @@ export interface StoryPayload {
   cover_prompt: string;
   discussion_questions: string[];
   ambient_kind: string;
+  quiz: QuizQuestion[];
 }
 
 const GATEWAY = "https://ai.gateway.lovable.dev/v1";
@@ -69,6 +73,9 @@ DISCUSSION QUESTIONS:
 - After the story, provide exactly THREE open-ended parent-child discussion questions.
 - No tasks, worksheets, gamification, rewards, coins, streaks, purchases, or revenue features.
 
+READ & GROW QUESTIONS:
+${QUIZ_RULES}
+
 AMBIENT SOUND:
 - Choose one matching soundscape key: "forest", "ocean", "space", "castle", "village", "sky", "desert", "night".
 
@@ -79,7 +86,8 @@ OUTPUT: strict JSON matching this shape (no markdown, no prose outside JSON):
   "ambient_kind": "one of: forest|ocean|space|castle|village|sky|desert|night",
   "cover_prompt": "a vivid single-image illustration prompt for the story cover (painterly children's book illustration, forest green, warm amber, cream, Nigerian/African details where fitting, no text in image, describe scene + mood + characters)",
   "pages": [ { "text": "the narration for this page", "scene": "one-sentence visual description" } ],
-  "discussion_questions": ["question 1", "question 2", "question 3"]
+  "discussion_questions": ["question 1", "question 2", "question 3"],
+  "quiz": [ { "question": "string", "options": ["choice", "choice", "choice"], "answer": 0, "story_said": "The story said ..." } ]
 }
 Aim for ~${targetWords} words total across ${pageCount} pages.`;
 
@@ -119,6 +127,7 @@ ${input.memory ? `Optional continuity from a previous story (weave in gently if 
   return {
     ...parsed,
     discussion_questions: (parsed.discussion_questions ?? []).slice(0, 3),
+    quiz: normalizeQuiz(parsed.quiz),
   };
 }
 

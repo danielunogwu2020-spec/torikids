@@ -15,6 +15,13 @@
       "when": 1798735889407,
       "tag": "0001_owner_role_and_access_control",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1798848710968,
+      "tag": "0002_read_and_grow_progress",
+      "breakpoints": true
     }
   ]
 }

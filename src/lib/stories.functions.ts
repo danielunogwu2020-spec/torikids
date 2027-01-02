@@ -75,6 +75,7 @@ export const generateStory = createServerFn({ method: "POST" })
           activities: [],
           discussion_questions: JSON.parse(JSON.stringify(story.discussion_questions ?? [])),
           ambient_kind: story.ambient_kind ?? null,
+          quiz: JSON.parse(JSON.stringify(story.quiz)),
           cover_url: cover,
           status: "ready",
         })

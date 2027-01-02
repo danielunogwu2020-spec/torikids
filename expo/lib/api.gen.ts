@@ -6,6 +6,25 @@ export { ApiError } from "./lovable-api";
 
 setTokenProvider(getAccessToken);
 
+export interface CompleteStoryInput {
+  id: string;
+  /**
+   * @maxItems 3
+   */
+  answers: number[];
+}
+export interface CompleteStoryOutput {
+  total: number;
+  correct: number;
+  storiesRead: number;
+  newBadge: string | null;
+}
+/** Records that the story's child finished it, with the answers they chose. */
+export function completeStory(input: CompleteStoryInput): Promise<CompleteStoryOutput> {
+  const { id, ...rest } = input;
+  return api.post<CompleteStoryOutput>(`/api/public/story-quiz/${encodeURIComponent(String(id))}`, rest);
+}
+
 export interface CreateChildInput {
   name: string;
   age: number;
@@ -91,6 +110,27 @@ export function getAccount(): Promise<GetAccountOutput> {
   return api.get<GetAccountOutput>(`/api/public/account`);
 }
 
+export interface GetProgressOutput {
+  children: {
+    childId: string;
+    name: string;
+    age: number;
+    storiesRead: number;
+    questionsAnswered: number;
+    questionsCorrect: number;
+    badges: {
+      key: string;
+      name: string;
+      storiesNeeded: number;
+      earned: boolean;
+    }[];
+  }[];
+}
+/** Reading progress and growth badges for each child in the caller's family. */
+export function getProgress(): Promise<GetProgressOutput> {
+  return api.get<GetProgressOutput>(`/api/public/progress`);
+}
+
 export interface GetStoryInput {
   id: string;
 }
@@ -128,6 +168,23 @@ export interface GetStoryCoverOutput {
 export function getStoryCover(input: GetStoryCoverInput): Promise<GetStoryCoverOutput> {
   const { id, ...rest } = input;
   return api.get<GetStoryCoverOutput>(`/api/public/story-cover/${encodeURIComponent(String(id))}` + "?input=" + encodeURIComponent(JSON.stringify(rest)));
+}
+
+export interface GetStoryQuizInput {
+  id: string;
+}
+export interface GetStoryQuizOutput {
+  questions: {
+    question: string;
+    options: string[];
+    answer: number;
+    storySaid: string;
+  }[];
+}
+/** The three gentle questions about a story. Empty when they could not be written. */
+export function getStoryQuiz(input: GetStoryQuizInput): Promise<GetStoryQuizOutput> {
+  const { id, ...rest } = input;
+  return api.get<GetStoryQuizOutput>(`/api/public/story-quiz/${encodeURIComponent(String(id))}` + "?input=" + encodeURIComponent(JSON.stringify(rest)));
 }
 
 export interface ListAccessAccountsInput {
